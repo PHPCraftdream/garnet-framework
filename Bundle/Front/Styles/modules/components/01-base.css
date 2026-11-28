@@ -87,31 +87,6 @@ hr {
 
 /* ---------- Form Controls ---------- */
 
-.form-label {
-  @apply block font-medium mb-1 text-secondary;
-  font-size: 0.8125rem;
-}
-
-.form-control {
-  @apply block w-full px-3 text-sm leading-normal text-on-surface bg-surface border border-strong rounded-md;
-  padding-top: 0.4375rem;
-  padding-bottom: 0.4375rem;
-  transition: border-color 0.15s, box-shadow 0.15s;
-
-  &:focus {
-    @apply border-accent outline-none ring-3 ring-[var(--color-accent)]/15;
-  }
-
-  &::placeholder {
-    @apply text-muted;
-  }
-}
-
-.form-control-sm {
-  @apply px-2 py-1;
-  font-size: 0.8rem;
-}
-
 /* Native number-input spinners differ between engines: Chrome paints an
    up/down stack inside the box, Firefox/Waterfox paints a left/right pair
    at the right edge, neither is themeable beyond a few pseudo-elements.
@@ -144,47 +119,5 @@ input.custom-date-input::-webkit-inner-spin-button {
   appearance: none;
 }
 .cdp-day[data-today="true"] { @apply border border-default; }
-.cdp-day:disabled { @apply opacity-40 cursor-not-allowed hover:bg-transparent; }
-
-.form-select {
-  @apply block w-full pl-3 pr-8 text-sm leading-normal text-on-surface bg-surface border border-strong rounded-md appearance-none;
-  padding-top: 0.4375rem;
-  padding-bottom: 0.4375rem;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: right 0.75rem center;
-  background-size: 16px 12px;
-  transition: border-color 0.15s, box-shadow 0.15s;
-
-  &:focus {
-    @apply border-accent outline-none ring-3 ring-[var(--color-accent)]/15;
-  }
-}
-
-.form-select-sm {
-  @apply py-1 pl-2 pr-8;
-  font-size: 0.8rem;
-}
-
-.col-form-label {
-  @apply leading-normal;
-  padding-top: calc(0.4375rem + 1px);
-  padding-bottom: calc(0.4375rem + 1px);
-  font-size: inherit;
-}
-
-.form-switch input {
-  @apply cursor-pointer;
-}
-
-.col-form-label.main-label {
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
-}
-
-@media screen and (min-width: 576px) {
-  .col-form-label.main-label {
-    @apply text-right;
-  }
-}
 
 .garnet-form-error[data-uncontrolled-error="true"] { font-size: 0.875em; }

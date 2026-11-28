@@ -91,46 +91,6 @@
   @apply inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full transition-colors cursor-pointer;
 }
 
-.blk-vis-chip-on {
-  @apply bg-success-subtle text-success;
-}
-
-.blk-vis-chip-off {
-  @apply bg-surface-hover text-muted;
-}
-
-/* Segmented toggle for Edit/Preview */
-.blk-seg-toggle {
-  @apply inline-flex rounded-md overflow-hidden border border-default;
-}
-
-.blk-seg-toggle-btn {
-  @apply px-3 py-1 text-xs font-medium transition-colors cursor-pointer;
-}
-
-.blk-seg-toggle-active {
-  @apply bg-accent text-accent-text;
-}
-
-.blk-seg-toggle-inactive {
-  @apply bg-surface-alt text-secondary hover:text-on-surface;
-}
-
-/* Markdown formatting toolbar button */
-.blk-fmt-btn {
-  @apply inline-flex items-center justify-center w-8 h-8 rounded-md text-sm text-secondary bg-surface-alt hover:bg-surface-hover hover:text-on-surface transition-colors;
-}
-
-/* Dashed "add block" separator */
-.blk-add-separator {
-  @apply relative flex items-center justify-center py-2;
-}
-
-.blk-add-separator::before {
-  content: '';
-  @apply absolute inset-x-0 top-1/2 border-t border-dashed border-subtle;
-}
-
 .blk-add-btn {
   @apply relative z-10 inline-flex items-center justify-center w-7 h-7 rounded-full border border-dashed border-subtle bg-surface text-muted text-sm hover:border-accent hover:text-accent transition-colors disabled:opacity-40;
 }
@@ -140,7 +100,7 @@
   @apply rounded-lg border border-default p-3 transition-opacity;
 }
 
-.blk-card-dimmed, .blk-card[data-hidden="true"] {
+.blk-card[data-hidden="true"] {
   @apply opacity-50;
 }
 
@@ -149,13 +109,7 @@
   @apply flex items-center gap-1 mb-2;
 }
 
-/* Block type selector */
-.blk-type-select {
-  @apply w-28;
-}
-
 /* ---------- Static Page Image/Gallery Blocks ---------- */
-
 
 /* Static Page Admin: gallery thumbnail grid */
 .blk-gal-grid {
@@ -173,10 +127,6 @@
 .blk-gal-thumb:hover .blk-gal-thumb-remove {
   opacity: 1;
 }
-
-/* Static pages footer (footer snippet). Frosted-glass fill is supplied by
-   the shared glass-skin chrome rule (glass.css) to match the admin chrome. */
-.sp-footer-link:hover { @apply text-accent; }
 /* Single-column meta-footer fallback: when only one column survived
    placeholder filtering, the footer renders a flat horizontal row of
    links separated by bullets. Keeps the slim look of a marketing
@@ -202,7 +152,6 @@
 .sp-editor-section { @apply rounded-lg border border-default bg-surface p-4 space-y-3; }
 .sp-editor-section-title { @apply text-sm font-semibold text-on-surface; }
 .sp-menu-item-row { @apply flex flex-wrap items-center gap-2 py-2 border-b border-subtle; }
-.sp-menu-item-row:last-child { @apply border-b-0; }
 .sp-col-card { @apply rounded-lg border border-default bg-surface-alt p-4 space-y-3; }
 
 /* ---------- Centralised admin-table styling ---------- */
@@ -233,96 +182,8 @@
     @apply flex items-start gap-2 rounded-md px-3 py-2 mb-3 text-sm;
     border: 1px solid var(--border-default-color, transparent);
 }
-.banner-info    { @apply bg-surface-alt text-secondary; }
-.banner-warn    {
-    @apply bg-warning-subtle text-on-surface;
-    border-color: var(--color-warning);
-}
-.banner-danger  {
-    @apply bg-danger-subtle text-on-surface;
-    border-color: var(--color-danger);
-}
-.banner-success {
-    @apply bg-success-subtle text-on-surface;
-    border-color: var(--color-success);
-}
-.banner-icon { @apply text-base leading-none shrink-0; }
-.banner-title { @apply font-semibold; }
-
-/* ---------- TZ-mismatch row (TimezoneNotice warn variant) ---------- */
-/*
- * One-line layout: two inline chips (browser • time, profile • time) with a
- * diff pill between them. Wraps to two/three lines on narrow viewports via
- * flex-wrap — no media-query breakpoint needed, the content reflows when
- * it can't fit.
- */
-.tz-mismatch-row {
-    @apply flex flex-wrap items-center gap-x-2 gap-y-1 leading-tight;
-}
-.tz-chip-inline {
-    /* No flex-wrap: the check/icon and time stay on the same row as the
-       label; only the label text itself wraps (min-w-0 below). items-start
-       keeps the ✓ aligned to the first line when the label runs long. */
-    @apply inline-flex items-start gap-1.5 rounded-md px-2 py-0.5 text-sm max-w-full min-w-0;
-    /* Was var(--bg-surface) — that token doesn't exist, so it always fell back
-       to #fff (white). In dark theme the muted label then sat on a white chip
-       (gray-on-white, invisible). Use the real theme surface token. */
-    background: color-mix(in srgb, var(--color-bg-surface) 55%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-warning, #d97706) 25%, transparent);
-}
-/* Active chip — the timezone the page actually uses for rendering times. */
-.tz-chip-active {
-    background: color-mix(in srgb, var(--color-success, #16a34a) 12%, transparent);
-    border-color: color-mix(in srgb, var(--color-success, #16a34a) 45%, transparent);
-}
-.tz-chip-muted     { @apply opacity-80; }
-.tz-chip-check     { @apply font-bold; color: var(--color-success, #16a34a); }
-.tz-chip-label-text{ @apply text-muted text-xs min-w-0; }
-.tz-chip-name      { @apply font-medium; }
-.tz-chip-sep       { @apply text-muted; }
-.tz-chip-time      { @apply font-mono tabular-nums; }
-.tz-diff-pill {
-    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap;
-    background: color-mix(in srgb, var(--color-warning, #d97706) 18%, transparent);
-    color: var(--color-warning, #b45309);
-}
-.tz-mismatch-footer { @apply mt-1 text-xs text-muted; }
-
-/* ---------- Centralised tab bar ---------- */
-/*
- * Tab bar = ul.tab-bar > li > button.tab-link[.tab-link-active]. Used by
- * TabNav and any page-level tab strip. The base .tab-link is inline-flex
- * with gap-1 so an optional close × span renders cleanly; pages without
- * a close button render the same.
- */
-.tab-bar { @apply flex flex-wrap border-b border-default; }
-.tab-link {
-    @apply inline-flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-t-lg
-           border-b-2 border-transparent text-muted transition-colors
-           hover:text-secondary hover:border-strong;
-}
-.tab-link-active { @apply border-accent text-accent hover:text-accent hover:border-accent; }
 
 /* ---------- Admin Dashboard (GarnetCli admin server) ---------- */
-/*
- * Component classes used by the AdminDashboard island. The panel is the
- * card-like container; the terminal-panel is the command output area.
- * Button-warning/info are framework-level button variants that didn't
- * exist before but are needed here (and elsewhere) to keep the 4-layer
- * colour rule (no raw tailwind palette in TSX).
- */
-.btn-warning {
-    @apply bg-warning-subtle text-on-surface;
-    border-color: var(--color-warning);
-    &:hover { @apply bg-warning-subtle text-on-surface; }
-}
-
-.btn-info {
-    @apply bg-info-subtle text-on-surface;
-    &:hover { @apply bg-info-subtle text-on-surface; }
-}
 
 /* ---------- Misc Utilities ---------- */
-
-.fs-5 { @apply text-xl; }
 .h-100 { @apply h-full; }

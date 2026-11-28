@@ -18,203 +18,7 @@
   -webkit-appearance: none;
 }
 
-/* Filter pill button (rounded-md), used for status/sub-tab filters above grids.
-   Distinct from .chip (rounded-full). Toggle .admin-filter-btn-active for selected state. */
-.admin-filter-btn {
-  @apply inline-flex items-center px-3 py-1.5 text-sm font-medium rounded-md border transition-colors border-default text-secondary hover:bg-surface-hover;
-}
-
-.admin-filter-btn-active {
-  @apply bg-accent text-accent-text border-accent;
-}
-/* Pin active-state colors on all interaction pseudos so the base class' hover
-   (hover:bg-surface-hover) doesn't fight bg-accent and leave white-on-white. */
-.admin-filter-btn-active:hover,
-.admin-filter-btn-active:focus,
-.admin-filter-btn-active:active {
-  @apply bg-accent-hover text-accent-text border-accent;
-}
-
-.admin-filter-count {
-  @apply text-xs ml-1.5 opacity-75;
-}
-
-/* Underline-style segmented tab nav (UsersSection top tabs). */
-.admin-tabnav {
-  @apply flex flex-wrap border-b border-default mb-4;
-}
-
-.admin-tabnav-item {
-  @apply mr-1;
-}
-
-.admin-tabnav-btn {
-  @apply inline-block px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 transition-colors border-transparent text-muted hover:text-on-surface hover:border-strong;
-}
-
-.admin-tabnav-btn-active {
-  @apply border-accent text-accent;
-}
-/* Pin colors on hover/focus/active so the base class' hover:text-on-surface
-   and hover:border-strong don't override the active accent state. */
-.admin-tabnav-btn-active:hover,
-.admin-tabnav-btn-active:focus,
-.admin-tabnav-btn-active:active {
-  @apply border-accent text-accent;
-}
-
-.admin-tabnav-count {
-  @apply text-xs text-muted ml-1;
-}
-
-/* Centered narrow page container — for pages whose content shouldn't span the full width
-   (dashboards, bookings, profile views). Use as the root element class on the island. */
-.page-narrow {
-  @apply mx-auto w-full max-w-4xl;
-}
-
-/* Detail panel container — used by UserDetailPanel and SupportTicketTab */
-.admin-detail-pane {
-  @apply p-4 max-w-4xl;
-}
-
-.admin-detail-loading {
-  @apply p-6 text-muted text-sm;
-}
-
-.admin-detail-error {
-  @apply p-6 text-danger;
-}
-
-/* User detail header */
-.admin-user-header {
-  @apply flex items-start gap-4 mb-4;
-}
-
-.admin-user-avatar-img {
-  @apply w-16 h-16 rounded-full object-cover;
-}
-
-.admin-user-avatar-fallback {
-  @apply w-16 h-16 rounded-full bg-accent-subtle text-accent flex items-center justify-center text-xl font-bold select-none;
-}
-
-.admin-user-meta {
-  @apply text-xs text-muted mt-1 flex gap-4 flex-wrap;
-}
-
-.admin-user-balance {
-  @apply text-right shrink-0;
-}
-
-.admin-user-balance-label {
-  @apply text-xs text-muted;
-}
-
-.admin-user-balance-amount {
-  @apply text-xl font-bold;
-}
-
-/* Section title (h3) inside detail panes */
-.admin-section-title {
-  @apply text-sm font-semibold text-muted uppercase tracking-wide mb-2 mt-5;
-}
-
-/* Detail tables (compact list of slots/bookings/ledger/tickets etc.) */
-.admin-detail-table {
-  @apply w-full text-sm border-collapse;
-}
-
-.admin-detail-table thead tr {
-  @apply text-left text-xs text-muted border-b border-subtle;
-}
-
-.admin-detail-table tbody tr {
-  @apply border-b border-subtle;
-}
-
-.admin-detail-table th {
-  @apply py-1 pr-3 font-medium;
-}
-
-.admin-detail-table td {
-  @apply py-1 pr-3;
-}
-
-.admin-detail-table th:last-child,
-.admin-detail-table td:last-child {
-  @apply pr-0;
-}
-
-.admin-cell-id {
-  @apply text-muted;
-}
-
-.admin-cell-date {
-  @apply text-muted text-xs whitespace-nowrap;
-}
-
-.admin-cell-note {
-  @apply text-muted text-xs;
-}
-
-.admin-cell-mono {
-  @apply font-mono text-xs;
-}
-
-/* Inline link-style buttons (open user, open ticket, party link, etc.) */
-.admin-link-btn {
-  @apply text-accent hover:underline text-xs;
-}
-
-.admin-link-btn-md {
-  @apply text-accent hover:underline text-sm;
-}
-
-.admin-link-btn-strong {
-  @apply text-accent hover:underline text-left font-medium;
-}
-
-/* Floating toast inside detail pane */
-.admin-floating-toast {
-  @apply fixed top-4 right-4 z-50 px-4 py-2 rounded shadow-lg text-sm;
-  background-color: var(--color-status-green-bg);
-  color: var(--color-status-green);
-}
-
-/* Misc admin layout helpers */
-.admin-filter-bar {
-  @apply flex flex-wrap gap-2 mb-4;
-}
-
-.admin-header-badges {
-  @apply flex items-center gap-2 flex-wrap;
-}
-
-.admin-header-actions {
-  @apply flex items-center gap-2 flex-wrap mt-2;
-}
-
-.admin-unread-pill {
-  @apply text-xs rounded-full px-1.5 py-0.5 font-bold;
-}
-
 /* ─── shared dashboard primitives ─── */
-
-/* Section heading: small sub-h2 used above lists/widgets. */
-.section-heading {
-  @apply text-base font-semibold text-secondary mb-3;
-}
-
-/* Inline header row: title on the left, "view all" link on the right. */
-.section-header-row {
-  @apply flex items-center justify-between mb-3;
-}
-
-/* "View all" / inline accent link inside section headers. */
-.view-all-link {
-  @apply text-sm text-accent hover:underline;
-}
 
 /* ─── Page hero header ───
    The styled title block at the top of a page (title + hint, optional icon
@@ -226,14 +30,6 @@
   background-image: linear-gradient(135deg,
     color-mix(in srgb, var(--color-accent) 13%, var(--color-bg-surface)),
     var(--color-bg-surface) 62%);
-}
-.page-hero::before {
-  content: "";
-  @apply absolute left-0 top-0 bottom-0;
-  width: 4px;
-  background: linear-gradient(to bottom,
-    var(--color-accent),
-    color-mix(in srgb, var(--color-status-purple) 70%, var(--color-accent)));
 }
 .page-hero-row {
   @apply flex items-start justify-between gap-4;
@@ -258,20 +54,9 @@
   @apply shrink-0 flex items-center gap-2 flex-wrap;
 }
 
-/* Small count badge (filled accent pill, e.g. "X/Y booked"). */
-.count-badge-accent {
-  @apply inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-accent-subtle text-accent;
-}
-.count-badge-success {
-  @apply inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-success-subtle text-success;
-}
-
 /* News feed group suffix — "+ N more" tail under primary line. */
 .news-group-suffix {
   @apply text-xs text-muted mt-0.5 italic;
-}
-.news-group-others {
-  @apply text-xs text-muted mt-0.5;
 }
 
 /* Empty/dashed placeholder card (upcoming bookings/slots when none). */

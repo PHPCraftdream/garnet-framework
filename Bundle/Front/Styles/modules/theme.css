@@ -90,54 +90,9 @@
   --color-status-gray: var(--palette-status-gray-dark);
   --color-status-gray-bg: var(--palette-status-gray-bg-dark);
 }
-
-/* ── Semantic utility classes ────────────────────────────────────── */
-/* Use these instead of bg-[var(--color-*)] in components           */
-
-/* Backgrounds */
-.bg-page { background-color: var(--color-bg-page); }
-.bg-surface { background-color: var(--color-bg-surface); }
-.bg-surface-alt { background-color: var(--color-bg-surface-alt); }
-.bg-surface-hover { background-color: var(--color-bg-surface-hover); }
-.bg-accent { background-color: var(--color-accent); }
-.bg-accent-subtle { background-color: var(--color-accent-subtle); }
-.bg-accent-hover { background-color: var(--color-accent-hover); }
-.bg-success-subtle { background-color: var(--color-success-subtle); }
-.bg-warning-subtle { background-color: var(--color-warning-subtle); }
-.bg-danger-subtle { background-color: var(--color-danger-subtle); }
-
-/* Text */
-.text-on-surface { color: var(--color-text-primary); }
-.text-secondary { color: var(--color-text-secondary); }
 .text-muted { color: var(--color-text-muted); }
 .text-accent { color: var(--color-accent); }
-.text-accent-text { color: var(--color-accent-text); }
-.text-accent-hover { color: var(--color-accent-hover); }
-.text-success { color: var(--color-success); }
 .text-danger { color: var(--color-danger); }
-.text-warning { color: var(--color-warning); }
-
-/* Borders */
-.border-default { border-color: var(--color-border); }
-.border-subtle { border-color: var(--color-border-subtle); }
-.border-strong { border-color: var(--color-border-strong); }
-.border-accent { border-color: var(--color-accent); }
-
-/* Hover states */
-.hover\:bg-surface-hover:hover { background-color: var(--color-bg-surface-hover); }
-.hover\:bg-accent-hover:hover { background-color: var(--color-accent-hover); }
-.hover\:text-on-surface:hover { color: var(--color-text-primary); }
-.hover\:text-secondary:hover { color: var(--color-text-secondary); }
-.hover\:text-accent:hover { color: var(--color-accent); }
-.hover\:border-strong:hover { border-color: var(--color-border-strong); }
-.hover\:border-accent:hover { border-color: var(--color-accent); }
-
-/* Focus */
-.focus\:ring-accent:focus { --tw-ring-color: var(--color-accent); }
-.focus\:border-accent:focus { border-color: var(--color-accent); }
-
-/* Accent for form controls */
-.accent-theme { accent-color: var(--color-accent); }
 
 /* ================================================
    Theme utility classes — short aliases for
@@ -263,13 +218,13 @@
   background-color: var(--color-danger-subtle);
 }
 
-.util-icon-btn--active, .utility-icon-button[aria-current="page"] {
+.utility-icon-button[aria-current="page"] {
   color: var(--color-accent);
   background-color: var(--color-accent-subtle);
   box-shadow: inset 0 0 0 1px var(--color-accent);
 }
 
-.util-icon-btn--active:hover, .utility-icon-button[aria-current="page"]:hover {
+.utility-icon-button[aria-current="page"]:hover {
   color: var(--color-accent-hover);
   background-color: var(--color-accent-subtle);
   box-shadow: inset 0 0 0 1px var(--color-accent-hover);
@@ -345,12 +300,12 @@
   outline-offset: 2px;
 }
 
-.util-balance-pill--active, .utility-balance[aria-current="page"] {
+.utility-balance[aria-current="page"] {
   background-color: var(--color-accent-subtle);
   border-color: var(--color-accent);
 }
 
-.util-balance-pill--active:hover, .utility-balance[aria-current="page"]:hover {
+.utility-balance[aria-current="page"]:hover {
   background-color: var(--color-accent-subtle);
   border-color: var(--color-accent-hover);
 }

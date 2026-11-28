@@ -25,6 +25,9 @@ API is allowed to shift between minor releases — see "Stability" below.
   Traits and Tones with the `sp-nav-open` / `sp-nav-center` variants. `Nav.{en,ru}.twig` give the logo image and the
   burger bars their own classes (`sp-nav-logo-image`, `sp-nav-burger-bar`). Computed styles are identical in every
   theme and at both widths, except properties that cannot show: a menu left checked on a desktop width.
+- Removed 340 rules from `components/*.css` and `theme.css` whose classes nothing in the framework or the reference app uses
+  (Bootstrap-era `btn-sm`, `card-body`, the old `admin-dash-*` and `support-ticket-*` rows, …). Computed styles of every
+  class in use are identical in light, dark and glass, at rest and on hover.
 
 Planned for `1.0`:
 - Rename `FwBalanceLedger` enum values from `booking_*` to generic `tx_*`
