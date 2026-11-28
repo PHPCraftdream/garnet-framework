@@ -1,9 +1,20 @@
+@theme {
+  --color-sidelinkactive-ink: var(--palette-accent);
+  --color-sidelinkactive-edge: var(--palette-accent);
+  --color-sidelinkactive-wash: var(--palette-sidelinkactive-wash);
+  --color-navsidelink-ink: var(--palette-text-muted);
+  --color-navsidelink-ink-hover: var(--palette-text-primary);
+  --color-navsidelink-wash-hover: var(--palette-bg-surface-hover);
+}
+
 @utility shape-sidebar { @apply w-20 py-3; }
 @utility layout-sidebar-list { @apply flex flex-col; }
 @utility shape-sidebar-list { @apply m-0 p-0; }
 @utility type-sidebar-list { @apply list-none; }
+@utility tone-navsidelink-soft { @apply text-navsidelink-ink hover:text-navsidelink-ink-hover hover:bg-navsidelink-wash-hover; }
+@utility tone-sidelinkactive-outlined { @apply border-sidelinkactive-edge bg-sidelinkactive-wash text-sidelinkactive-ink; }
 @utility layout-sidebar-link { @apply flex flex-col items-center justify-center gap-0.5; }
-@utility shape-sidebar-link { @apply px-2 py-3; }
+@utility shape-sidebar-link { @apply px-2 py-3 data-[hot-clicked]:before:w-5! data-[hot-clicked]:before:h-5!; }
 @utility shape-sidebar-link-active { @apply border-r-4; }
 @utility type-sidebar-link { @apply no-underline; }
 @utility type-sidebar-link-active { @apply font-semibold; }
@@ -14,7 +25,7 @@
   .nav-sidebar { @apply tone-supportinherit-plain shape-sidebar; }
   .nav-side-list { @apply tone-supportinherit-plain layout-sidebar-list shape-sidebar-list type-sidebar-list; }
   .sidebar-menu-item { @apply tone-supportinherit-plain; }
-  .nav-side-link { @apply tone-supportmuted-plain layout-sidebar-link shape-sidebar-link type-sidebar-link motion-sidebar-link; }
-  .nav-side-link-active { @apply tone-supportlink-plain layout-sidebar-link shape-sidebar-link shape-sidebar-link-active type-sidebar-link type-sidebar-link-active motion-sidebar-link; }
+  .nav-side-link { @apply tone-navsidelink-soft layout-sidebar-link shape-sidebar-link type-sidebar-link motion-sidebar-link; }
+  .nav-side-link-active { @apply tone-sidelinkactive-outlined layout-sidebar-link shape-sidebar-link shape-sidebar-link-active type-sidebar-link type-sidebar-link-active motion-sidebar-link; }
   .nav-side-label { @apply tone-supportinherit-plain type-sidebar-label; }
 }

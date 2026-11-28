@@ -129,7 +129,7 @@
   .settings-host-panel { @apply tone-settingspanel-outlined shape-settings-panel shape-settings-panel-offset; }
   .settings-host-title { @apply tone-settingsprimary-plain shape-settings-host-title type-settings-version-title; }
   .settings-host-hint { @apply tone-settingsmuted-plain shape-settings-host-hint type-settings-host-hint; }
-  .settings-host-button { @apply tone-compactaction-outlined layout-compact-action shape-settings-host-button type-settings-host-button behavior-compact-action effect-compact-action motion-compact-action; }
+  .settings-host-button { @apply tone-glasscompact-outlined layout-compact-action shape-settings-host-button type-settings-host-button behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button-frost; }
   .settings-history-panel { @apply tone-settingspanel-outlined shape-settings-panel; }
   .settings-history-header { @apply tone-settingsinherit-plain layout-settings-history-header shape-settings-history-header; }
   .settings-history-title { @apply tone-settingsprimary-plain type-settings-version-title; }

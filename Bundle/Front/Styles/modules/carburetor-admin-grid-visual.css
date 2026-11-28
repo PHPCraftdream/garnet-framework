@@ -9,8 +9,27 @@
   --color-gridrow-wash: var(--palette-bg-surface);
   --color-gridrow-wash-hover: var(--palette-bg-surface-hover);
   --color-gridtext-ink: var(--palette-text-primary);
+  --color-gridaddbutton-edge: var(--palette-transparent);
+  --color-gridaddbutton-wash: var(--palette-accent);
+  --color-gridaddbutton-wash-hover: var(--palette-accent-hover);
+  --color-gridaddbutton-ink: var(--palette-accent-text);
+  --color-gridaddbuttonshadow-edge: var(--palette-gridaddbuttonshadow-edge);
+  --color-admintable-wash: var(--palette-bg-surface-alt);
+  --color-admintable-edge: var(--palette-border-subtle);
+  --color-admintable-ink: var(--palette-text-secondary);
 }
 
+@utility tone-gridaddbutton-outlined { @apply border-gridaddbutton-edge bg-gridaddbutton-wash text-gridaddbutton-ink hover:bg-gridaddbutton-wash-hover; }
+@utility layout-grid-add-button { @apply inline-flex items-center justify-center gap-1.5; }
+@utility shape-grid-add-button { @apply rounded-md border px-[0.875rem] py-[0.4375rem]; }
+@utility type-grid-add-button { @apply text-[0.8125rem] font-medium leading-normal no-underline whitespace-nowrap; }
+@utility behavior-grid-add-button { @apply cursor-pointer disabled:cursor-not-allowed; }
+@utility effect-grid-add-button { @apply shadow-[0_1px_2px_var(--color-gridaddbuttonshadow-edge)] disabled:opacity-50; }
+@utility motion-grid-add-button { transition: all 0.15s ease; @apply active:translate-y-px disabled:active:translate-y-0; }
+@utility layout-grid-actions-cell { @apply flex gap-2; }
+@utility tone-admintable-outlined { @apply [&_thead_tr]:bg-admintable-wash [&_thead_tr]:border-admintable-edge [&_thead_tr]:text-admintable-ink [&_tbody_tr]:border-admintable-edge; }
+@utility shape-admin-table-rows { @apply [&_thead_tr]:border-b [&_thead_th]:px-4 [&_thead_th]:py-3 [&_tbody_tr]:border-b [&_tbody_tr:last-child]:border-b-0 [&_tbody_td]:px-4 [&_tbody_td]:py-3; }
+@utility type-admin-table-rows { @apply [&_thead_tr]:text-left [&_thead_th]:font-semibold [&_tbody_td]:align-top; }
 @utility tone-gridinherit-plain { @apply text-gridinherit-ink; }
 @utility tone-gridheader-soft { @apply text-gridheader-ink hover:bg-gridheader-wash-hover; }
 @utility tone-gridsortactive-plain { @apply text-gridsortactive-ink; }
@@ -46,8 +65,10 @@
 @utility shape-admin-grid-sort-mark { @apply ml-1; }
 
 @layer components {
+  .grid-add-button { @apply tone-gridaddbutton-outlined layout-grid-add-button shape-grid-add-button type-grid-add-button behavior-grid-add-button effect-grid-add-button motion-grid-add-button; }
+  .grid-actions-cell { @apply tone-gridinherit-plain layout-grid-actions-cell; }
   .admin-grid-shell { @apply tone-gridborder-outline layout-admin-grid-shell shape-admin-grid-shell effect-admin-grid-shell; }
-  .admin-table { @apply tone-gridinherit-plain shape-admin-grid-table type-admin-grid-table; }
+  .admin-table { @apply tone-admintable-outlined shape-admin-grid-table type-admin-grid-table shape-admin-table-rows type-admin-table-rows; }
   .admin-grid-row { @apply tone-gridrow-soft motion-admin-grid-row; }
   .admin-grid-row-action { @apply tone-gridrow-soft behavior-admin-grid-row motion-admin-grid-row; }
   .admin-grid-cell { @apply tone-gridtext-plain shape-admin-grid-cell; }

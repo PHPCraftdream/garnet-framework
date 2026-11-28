@@ -11,6 +11,7 @@
 @utility shape-welcome-card { @apply p-5 rounded-lg border; }
 
 @layer components {
-  .booking-card-shell { @apply tone-cardsurface-outlined shape-booking-card layout-booking-card effect-booking-card; }
-  .dashboard-welcome-card { @apply tone-cardsurface-outlined shape-welcome-card; }
+  .welcome-card { @apply tone-glasswelcome-panel shape-welcome-card pattern-glass-welcome; }
+  .booking-card-shell { @apply tone-glasscard-outlined shape-booking-card layout-booking-card effect-booking-card pattern-glass-panel-hover; }
+  .dashboard-welcome-card { @apply tone-glasswelcome-panel shape-welcome-card pattern-glass-welcome; }
 }

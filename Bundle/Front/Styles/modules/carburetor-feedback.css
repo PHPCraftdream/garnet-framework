@@ -27,10 +27,6 @@
 
 @utility tone-fbinherit-plain { @apply text-fbinherit-ink; }
 @utility tone-fbmuted-plain { @apply text-fbmuted-ink; }
-@utility tone-fbinfo-outlined { @apply text-fbinfo-ink bg-fbinfo-wash border-fbinfo-edge; }
-@utility tone-fbwarn-outlined { @apply text-fbwarn-ink bg-fbwarn-wash border-fbwarn-edge; }
-@utility tone-fbdanger-outlined { @apply text-fbdanger-ink bg-fbdanger-wash border-fbdanger-edge; }
-@utility tone-fbsuccess-outlined { @apply text-fbsuccess-ink bg-fbsuccess-wash border-fbsuccess-edge; }
 @utility tone-fbactive-outlined { @apply text-fbactive-ink bg-fbactive-wash border-fbactive-edge; }
 @utility tone-fbbrowser-outlined { @apply text-fbbrowser-ink bg-fbbrowser-wash border-fbbrowser-edge; }
 @utility tone-fbcheck-plain { @apply text-fbcheck-ink; }
@@ -60,11 +56,20 @@
 @utility shape-timezone-diff { @apply rounded-full px-2 py-0.5; }
 @utility type-timezone-diff { @apply text-xs font-medium whitespace-nowrap; }
 
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  15%, 45%, 75% { transform: translateX(-6px); }
+  30%, 60%, 90% { transform: translateX(6px); }
+}
+
+@utility motion-animate-shake { animation: shake-x 0.5s ease-in-out; }
+
 @layer components {
-  .feedback-banner-info { @apply tone-fbinfo-outlined layout-feedback-banner shape-feedback-banner type-feedback-banner; }
-  .feedback-banner-warn { @apply tone-fbwarn-outlined layout-feedback-banner shape-feedback-banner type-feedback-banner; }
-  .feedback-banner-danger { @apply tone-fbdanger-outlined layout-feedback-banner shape-feedback-banner type-feedback-banner; }
-  .feedback-banner-success { @apply tone-fbsuccess-outlined layout-feedback-banner shape-feedback-banner type-feedback-banner; }
+  .animate-shake { @apply tone-fbinherit-plain motion-animate-shake; }
+  .feedback-banner-info { @apply tone-fbinfo-panel layout-feedback-banner shape-feedback-banner type-feedback-banner pattern-glass-banner-info; }
+  .feedback-banner-warn { @apply tone-fbwarn-panel layout-feedback-banner shape-feedback-banner type-feedback-banner pattern-glass-banner-warn; }
+  .feedback-banner-danger { @apply tone-fbdanger-panel layout-feedback-banner shape-feedback-banner type-feedback-banner pattern-glass-banner-danger; }
+  .feedback-banner-success { @apply tone-fbsuccess-panel layout-feedback-banner shape-feedback-banner type-feedback-banner pattern-glass-banner-success; }
   .feedback-banner-icon { @apply tone-fbinherit-plain layout-feedback-icon type-feedback-icon; }
   .feedback-banner-content { @apply tone-fbinherit-plain shape-feedback-content layout-feedback-content; }
   .feedback-banner-title { @apply tone-fbinherit-plain layout-feedback-title type-feedback-title; }

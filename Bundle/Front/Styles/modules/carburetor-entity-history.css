@@ -13,7 +13,7 @@
 @utility tone-historysuccess-plain { @apply text-historysuccess-ink; }
 @utility tone-historyheading-outlined { @apply border-historyheading-edge bg-historyheading-wash text-historyheading-ink; }
 @utility tone-historyborder-outline { @apply border-historyborder-edge; }
-@utility tone-historybutton-outline { @apply border-historybutton-edge text-historybutton-ink; }
+@utility tone-historybutton-outlined { @apply border-historybutton-edge text-historybutton-ink bg-historybutton-wash glass:border-historybutton-edge-glass glass:bg-historybutton-wash-glass; }
 @utility tone-historylink-plain { @apply text-historylink-ink hover:text-historylink-ink-hover; }
 @utility layout-history-card { @apply flex flex-col; }
 @utility shape-history-card { @apply rounded-xl border w-full mx-4 max-h-[90vh] max-w-3xl; }
@@ -39,7 +39,7 @@
 @utility motion-history-button { @apply transition-all duration-150 active:translate-y-px disabled:active:translate-y-0; }
 
 @layer components {
-  .entity-history-button { @apply tone-historybutton-outline layout-history-button shape-history-button type-history-button behavior-history-button effect-history-button motion-history-button; }
+  .entity-history-button { @apply tone-historybutton-outlined layout-history-button shape-history-button type-history-button behavior-history-button effect-history-button motion-history-button pattern-glass-button-frost; }
   .entity-history-overlay { @apply tone-fgbackdrop-soft layout-fg-modal-overlay; }
   .entity-history-card { @apply tone-cardsurface-outlined layout-history-card shape-history-card effect-fg-modal-card-flush; }
   .entity-history-header { @apply tone-gridborder-outline layout-preview-modal-header shape-preview-modal-header; }

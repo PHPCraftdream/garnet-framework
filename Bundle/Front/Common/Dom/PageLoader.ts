@@ -292,7 +292,8 @@ export const PageLoader = {
             }
             body.appendChild(PageLoader.buildBodyFragment(doc));
             // Clear the click-time "leaving" dim so the new content isn't faded.
-            body.classList.remove('page-leaving', 'page-swapping');
+            delete body.dataset.pageLeaving;
+            delete body.dataset.pageSwapping;
             return PageLoader.loadScripts(scriptsToLoad).then(emitReloaded);
         };
 
@@ -313,9 +314,10 @@ export const PageLoader = {
             // has rendered + hydrated.
             const incoming = document.createElement('div');
             incoming.className = 'page-swap-incoming';
+            incoming.dataset.pageIncoming = 'true';
             incoming.appendChild(PageLoader.buildBodyFragment(doc));
 
-            body.classList.add('page-swapping');
+            body.dataset.pageSwapping = 'true';
             body.appendChild(incoming);
 
             return PageLoader.loadScripts(scriptsToLoad)
@@ -338,7 +340,8 @@ export const PageLoader = {
                         if (incoming.parentNode === body) {
                             body.removeChild(incoming);
                         }
-                        body.classList.remove('page-swapping', 'page-leaving');
+                        delete body.dataset.pageSwapping;
+                        delete body.dataset.pageLeaving;
                         try { window.scrollTo(0, 0); } catch { /* noop */ }
                         resolve();
                     };
@@ -351,7 +354,7 @@ export const PageLoader = {
                     // Two frames: let the new islands mount before we reveal.
                     requestAnimationFrame(() => requestAnimationFrame(() => {
                         incoming.addEventListener('transitionend', onEnd);
-                        incoming.classList.add('page-swap-in');
+                        incoming.dataset.in = 'true';
                         // Safety net if transitionend never fires.
                         setTimeout(finalize, 600);
                     }));

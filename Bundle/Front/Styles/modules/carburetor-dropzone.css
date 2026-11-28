@@ -14,14 +14,15 @@
 @utility shape-dropzone-area { @apply rounded-lg border-2 border-dashed p-4; }
 @utility type-dropzone-area { @apply text-center; }
 @utility tone-dropzoneidle-outline { @apply border-dropzoneidle-edge text-dropzoneidle-ink; }
-@utility behavior-dropzone-area { @apply cursor-pointer; }
+@utility behavior-dropzone-area { @apply cursor-pointer data-[uploading=true]:pointer-events-none data-[disabled=true]:pointer-events-none; }
+@utility effect-dropzone-area { @apply data-[uploading=true]:opacity-60 data-[disabled=true]:opacity-40; }
 @utility motion-dropzone-area { @apply transition-colors; }
 @utility tone-dropzonedrag-outlined { @apply border-dropzonedrag-edge bg-dropzonedrag-wash text-dropzonedrag-ink; }
 @utility layout-dropzone-input { @apply hidden; }
 @utility layout-dropzone-uploading { @apply flex items-center justify-center gap-2; }
 @utility shape-dropzone-prompt { @apply py-2; }
 @utility layout-dropzone-spinner { @apply inline-block; }
-@utility shape-dropzone-spinner { @apply h-5 w-5 rounded-full border-2; }
+@utility shape-dropzone-spinner { @apply h-5 w-5 rounded-full border-x-2 border-b-2 pt-0.5; }
 @utility motion-dropzone-spinner { @apply animate-spin; }
 @utility shape-dropzone-icon { @apply mx-auto mb-1 h-8 w-8; }
 @utility effect-dropzone-icon { @apply opacity-40; }
@@ -34,7 +35,7 @@
 @utility shape-dropzone-remove { @apply rounded-bl px-1.5 py-0.5; }
 @utility type-dropzone-small { @apply text-xs; }
 @utility tone-dropzoneremove-soft { @apply bg-dropzoneremove-wash text-dropzoneremove-ink; }
-@utility effect-dropzone-overlay { @apply opacity-0; }
+@utility effect-dropzone-overlay { @apply opacity-0 [.dropzone-preview:hover_&]:opacity-100; }
 @utility motion-dropzone-overlay { @apply transition-opacity; }
 @utility layout-dropzone-filename { @apply absolute bottom-0 left-0 right-0 overflow-hidden; }
 @utility shape-dropzone-filename { @apply px-1 py-0.5; }
@@ -43,7 +44,7 @@
 
 @layer components {
   .dropzone-shell { @apply tone-supportinherit-plain shape-dropzone; }
-  .dropzone-area { @apply shape-dropzone-area type-dropzone-area tone-dropzoneidle-outline behavior-dropzone-area motion-dropzone-area; }
+  .dropzone-area { @apply shape-dropzone-area type-dropzone-area tone-dropzoneidle-outline behavior-dropzone-area effect-dropzone-area motion-dropzone-area; }
   .dropzone-area[data-dragging="true"] { @apply tone-dropzonedrag-outlined; }
   .dropzone-input { @apply tone-supportinherit-plain layout-dropzone-input; }
   .dropzone-uploading { @apply tone-supportinherit-plain layout-dropzone-uploading shape-dropzone-prompt; }

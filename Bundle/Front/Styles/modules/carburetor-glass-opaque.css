@@ -1,0 +1,40 @@
+/* prefers-reduced-transparency: the frosted fills turn opaque (the frost itself is switched off by the `reduced-transparency` variant). */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-glasscard-wash-glass: var(--palette-bg-surface);
+    --color-glasshero-wash-glass: var(--palette-bg-surface);
+    --color-glassplain-wash-glass: var(--palette-bg-surface);
+    --color-glasswelcome-wash-glass: var(--palette-bg-surface);
+    --color-glasssecondary-fill-glass: var(--palette-bg-surface);
+    --color-glasscompact-wash-glass: var(--palette-bg-surface);
+    --color-historybutton-wash-glass: var(--palette-bg-surface);
+    --color-fbinfo-wash-glass: var(--palette-bg-surface);
+    --color-fbwarn-wash-glass: var(--palette-bg-surface);
+    --color-fbdanger-wash-glass: var(--palette-bg-surface);
+    --color-fbsuccess-wash-glass: var(--palette-bg-surface);
+    --color-glasstoast-wash-glass: var(--palette-bg-surface);
+    --color-toastprimary-wash-glass: var(--palette-bg-surface);
+    --color-toastdanger-wash-glass: var(--palette-bg-surface);
+    --color-toastsuccess-wash-glass: var(--palette-bg-surface);
+    --color-toastwarning-wash-glass: var(--palette-bg-surface);
+  }
+
+  [data-theme="dark"] {
+    --color-glasscard-wash-glass: var(--palette-bg-surface-dark);
+    --color-glasshero-wash-glass: var(--palette-bg-surface-dark);
+    --color-glassplain-wash-glass: var(--palette-bg-surface-dark);
+    --color-glasswelcome-wash-glass: var(--palette-bg-surface-dark);
+    --color-glasssecondary-fill-glass: var(--palette-bg-surface-dark);
+    --color-glasscompact-wash-glass: var(--palette-bg-surface-dark);
+    --color-historybutton-wash-glass: var(--palette-bg-surface-dark);
+    --color-fbinfo-wash-glass: var(--palette-bg-surface-dark);
+    --color-fbwarn-wash-glass: var(--palette-bg-surface-dark);
+    --color-fbdanger-wash-glass: var(--palette-bg-surface-dark);
+    --color-fbsuccess-wash-glass: var(--palette-bg-surface-dark);
+    --color-glasstoast-wash-glass: var(--palette-bg-surface-dark);
+    --color-toastprimary-wash-glass: var(--palette-bg-surface-dark);
+    --color-toastdanger-wash-glass: var(--palette-bg-surface-dark);
+    --color-toastsuccess-wash-glass: var(--palette-bg-surface-dark);
+    --color-toastwarning-wash-glass: var(--palette-bg-surface-dark);
+  }
+}

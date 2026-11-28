@@ -28,6 +28,44 @@ API is allowed to shift between minor releases — see "Stability" below.
 - Removed 340 rules from `components/*.css` and `theme.css` whose classes nothing in the framework or the reference app uses
   (Bootstrap-era `btn-sm`, `card-body`, the old `admin-dash-*` and `support-ticket-*` rows, …). Computed styles of every
   class in use are identical in light, dark and glass, at rest and on hover.
+- **Theme variables are Roles of the `theme` family** (`carburetor-theme.css`): `--color-bg-page` → `--color-theme-page`,
+  `--color-bg-surface[-alt|-hover]` → `--color-theme-surface[-alt|-hover]`, `--color-text-primary|secondary|muted|inverse`
+  → `--color-theme-primary|secondary|muted|inverse`, `--color-border[-subtle|-strong]` →
+  `--color-theme-border[-subtle|-strong]`; `--color-accent*`, `--color-success*`, `--color-warning*`, `--color-danger*`,
+  `--color-info*` and `--color-status-*` gain the `theme-` infix (`--color-theme-accent`, `--color-theme-status-green-bg`, …).
+  The dark theme overrides them in `carburetor-theme-dark.css`. `--color-on-surface` was never defined after the palette
+  reset; use `--color-theme-primary`.
+- **Theme utilities are removed**: `bg-page`, `bg-surface*`, `bg-accent*`, `bg-*-subtle`, `text-on-surface`, `text-secondary`,
+  `text-muted`, `text-inverse`, `text-accent*`, `text-success|danger|warning`, `border-default|subtle|strong|accent|success`,
+  `divide-*`, `ring-accent`, `placeholder-muted`, `accent-theme`, `border-l-special`. Use a Function class (a Tone over Roles)
+  instead. The `status-*` classes (`status-info`, `status-success`, `status-danger`, `status-warning`, `status-notice`,
+  `status-special`, `status-active`, `status-muted`) are Functions now (`carburetor-status.css`), names unchanged.
+- **Every stylesheet is a functional-class file and is linted.** `components/01…07.css`, `theme.css`, `glass.css`,
+  `hotClick.less`, `listbox.less`, `uploads.less` and `05-app-screens.css` are gone; `framework.less` only imports. What stayed
+  of the legacy files is `carburetor-base.css` (global states, typography, a few element rules) and `hot-click.css`. Bootstrap-era
+  classes (`btn*`, `card*`, `badge`, `table`, `list-group*`, `modal*`, `progress`, `form-check`, `d-none`, `.toast`, …) no longer
+  exist; the markup of the framework uses Functions. `.grid-container`, `.gridjs-th`, `.gridjs-td` and `.garnet-control` are
+  Functions in `carburetor-grid-table.css`.
+- **Navigation state is data attributes**: the page cross-fade uses `data-page-leaving`, `data-page-swapping` and
+  `data-page-incoming` on `<body>`, the hot-click pulse uses `data-hot-clicked` instead of the `hot-clicked` class.
+- **A Function's colour wins over the global link colour.** Plain `<a>` keeps the accent colour (`@layer base`), a link that
+  carries its own Function takes that Function's Tone. Visible change for: `nav-side-link`, `nav-top-link`, `sp-nav-link`,
+  `sp-footer-link`, `utility-balance`, `utility-icon-button`, `widget-im-link`, `user-profile-admin-link`.
+- **Glass skin** (`<body class="shell-page glass-skin">`, unchanged for the markup) is expressed in the functional classes:
+  the colours are the `-glass` state of the Roles (`glass:` in Tones), the frost, glow and transitions are Traits under the
+  `glass` variant, grouped in Patterns (`pattern-glass-panel`, `pattern-glass-panel-hover`, `pattern-glass-welcome`,
+  `pattern-glass-button`, `pattern-glass-button-frost`, `pattern-glass-button-primary`, `pattern-glass-banner-*`,
+  `pattern-glass-toast`). `.glass-skin` itself is a Function that draws the page backdrop. The generic `.glass` utility,
+  the name lists of `glass.css` and the unused Bootstrap names in them (`.card`, `.btn-*`, `.banner*`, `.toast`,
+  `.text-bg-*`, `.slot-card`, `.modal-content`) are removed. Changes a screen can show: the secondary buttons and the toast
+  text now really use the readable text colour (the legacy rule referenced an undefined variable); typed toasts keep the
+  white top highlight of the base toast.
+- **Linter vocabulary for apps**: an app's `.carburetorrc.json` must mirror the framework's `classes` section (`slots` incl.
+  `ring`, `bloom`, `halo`, `sheen`, `fill-subtle`; `states` incl. `glass` and `focus-visible`; `deliveries` where `solid`
+  has `fill-subtle` and `edge` and `panel` has `ring`; `traitKinds`) and list every `carburetor-*.css` of the framework.
+  `@reference` lists in an app stylesheet must follow `framework.less` (`carburetor-palette.css` is not referenced).
+- `page-hero` keeps its gradient wash, `section-soft` and `page-editor-panel` their gradient and glass border, the drawer
+  link hover and the colours of the secondary glass buttons are Roles.
 
 Planned for `1.0`:
 - Rename `FwBalanceLedger` enum values from `booking_*` to generic `tx_*`

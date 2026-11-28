@@ -16,9 +16,9 @@
   .common-role-tag { @apply tone-finishingrole-soft shape-finishing-role type-finishing-role; }
   .common-send-spinner-wrap { @apply tone-supportinherit-plain layout-finishing-spinner-wrap; }
   .common-spinner { @apply tone-authspinner-outlined shape-auth-spinner layout-auth-spinner motion-auth-spinner; }
-  .send-button-primary { @apply tone-authprimary-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action effect-auth-primary-shadow motion-compact-action; }
-  .send-button-primary-small { @apply tone-authprimary-solid layout-compact-action shape-finishing-button-small type-compact-action behavior-compact-action effect-compact-action effect-auth-primary-shadow motion-compact-action; }
-  .send-button-warning { @apply tone-fgwarning-outlined layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action; }
-  .send-button-warning-small { @apply tone-fgwarning-outlined layout-compact-action shape-finishing-button-small type-compact-action behavior-compact-action effect-compact-action motion-compact-action; }
+  .send-button-primary { @apply tone-glassprimary-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action effect-auth-primary-shadow motion-compact-action pattern-glass-button-primary; }
+  .send-button-primary-small { @apply tone-glassprimary-solid layout-compact-action shape-finishing-button-small type-compact-action behavior-compact-action effect-compact-action effect-auth-primary-shadow motion-compact-action pattern-glass-button-primary; }
+  .send-button-warning { @apply tone-fgwarning-outlined layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button; }
+  .send-button-warning-small { @apply tone-fgwarning-outlined layout-compact-action shape-finishing-button-small type-compact-action behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button; }
   .error-boundary-message { @apply tone-supportsecondary-plain; }
 }

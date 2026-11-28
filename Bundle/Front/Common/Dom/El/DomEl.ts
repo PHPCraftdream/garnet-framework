@@ -62,10 +62,10 @@ export class DomEl<T extends HTMLElement> {
     /** Reports whether the wrapper considers the element hidden. */
     isHidden = () => this.hidden;
 
-    /** Sets visibility and synchronizes the `d-none` class. */
+    /** Sets visibility through the `hidden` attribute. */
     toggle(visibility?: boolean): DomEl<T> {
         this.hidden = !visibility;
-        this.el.classList.toggle('d-none', !visibility);
+        this.el.hidden = !visibility;
 
         return this;
     }
@@ -284,7 +284,8 @@ export class DomEl<T extends HTMLElement> {
         const parent = this.el?.parentNode;
         const errorBlock = document.createElement('div');
 
-        errorBlock.classList.add('garnet-form-error', 'small', 'fs-7', 'text-danger');
+        errorBlock.classList.add('garnet-form-error');
+        errorBlock.dataset.formRowError = 'true';
         errorBlock.textContent = error;
         parent.append(errorBlock);
 

@@ -1,4 +1,10 @@
-@utility layout-top-menu-row { @apply grid items-center; grid-template-columns: 1fr auto 1fr; }
+@theme {
+  --color-navtoplink-ink: var(--palette-text-muted);
+  --color-navtoplink-ink-hover: var(--palette-text-primary);
+}
+
+@utility tone-navtoplink-plain { @apply text-navtoplink-ink hover:text-navtoplink-ink-hover; }
+@utility layout-top-menu-row { @apply grid items-center gap-3; grid-template-columns: 1fr auto 1fr; }
 @utility shape-top-menu-bar { @apply border-b px-4; }
 @utility shape-top-menu-row { @apply h-14 w-full; }
 @utility layout-top-menu-logo { @apply inline-flex items-center justify-center; grid-column: 1; justify-self: start; }
@@ -20,15 +26,15 @@
 @utility motion-top-menu-logout { transition: color 150ms ease, background-color 150ms ease, transform 150ms ease; }
 
 @layer components {
-  .nav-topbar { @apply tone-cardsurface-outlined shape-top-menu-bar; }
+  .nav-topbar { @apply tone-glasschrome-outlined shape-top-menu-bar effect-glass-chrome; }
   .nav-topbar-row { @apply tone-supportinherit-plain layout-top-menu-row shape-top-menu-row; }
   .nav-topbar-logo { @apply tone-supportinherit-plain layout-top-menu-logo shape-top-menu-logo type-top-menu-logo; }
   .top-menu-logo-image { @apply tone-supportinherit-plain shape-top-menu-logo-image; }
   .nav-topbar-list { @apply tone-supportinherit-plain layout-top-menu-list shape-top-menu-list type-top-menu-list; }
   .top-menu-item { @apply tone-supportinherit-plain; }
   .top-menu-label { @apply tone-supportinherit-plain; }
-  .nav-top-link { @apply tone-supportmuted-plain layout-top-menu-link shape-top-menu-link type-top-menu-link motion-top-menu-link; }
+  .nav-top-link { @apply tone-navtoplink-plain layout-top-menu-link shape-top-menu-link type-top-menu-link motion-top-menu-link; }
   .nav-top-link-active { @apply tone-supportlink-plain layout-top-menu-link shape-top-menu-link shape-top-menu-link-active type-top-menu-link type-top-menu-link-active motion-top-menu-link; }
   .util-cluster-wrap { @apply tone-supportinherit-plain layout-top-menu-utility; }
-  .top-menu-logout { @apply tone-supportmuted-plain layout-top-menu-logout shape-top-menu-logout motion-top-menu-logout; }
+  .top-menu-logout { @apply tone-utillogout-outlined layout-top-menu-logout shape-top-menu-logout motion-utility-button behavior-utility-button focus-utility-button; }
 }

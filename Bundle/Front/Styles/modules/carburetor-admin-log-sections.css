@@ -26,9 +26,9 @@
 }
 
 @utility tone-logreset-outlined { @apply border-logreset-edge text-logreset-ink bg-transparent hover:border-logreset-edge-hover hover:text-logreset-ink-hover hover:bg-logreset-wash-hover; }
-@utility layout-admin-log-filters { @apply grid gap-3 items-end; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+@utility layout-admin-log-filters { @apply grid gap-3 items-end grid-cols-[repeat(auto-fit,minmax(180px,1fr))] max-[640px]:grid-cols-1; }
 @utility shape-admin-log-filters { @apply mb-4; }
-@utility layout-admin-log-person-filter { @apply flex flex-col col-span-2; }
+@utility layout-admin-log-person-filter { @apply flex flex-col col-span-2 max-[640px]:col-auto; }
 @utility shape-admin-log-person-filter { @apply min-w-0; }
 
 @utility type-admin-log-time { @apply text-xs whitespace-nowrap; }
@@ -134,9 +134,9 @@
   .admin-log-tab-button { @apply tone-logtab-outline layout-admin-log-tab-button shape-admin-log-tab-button type-admin-log-tab-button motion-admin-log-tab-button; }
   .admin-log-tab-button[aria-selected="true"] { @apply tone-logtabactive-outline; }
   .admin-log-filters { @apply tone-supportinherit-plain layout-admin-log-filters shape-admin-log-filters; }
-  .admin-log-person-filter { @apply tone-supportinherit-plain layout-admin-log-person-filter shape-admin-log-person-filter; }
+  .admin-log-person-filter { @apply tone-filtercell-plain layout-admin-log-person-filter shape-admin-log-person-filter layout-admin-filter-inner shape-admin-filter-inner type-admin-filter-inner; }
   .admin-log-section-select { @apply tone-garnetfield-outlined shape-native-control shape-native-select layout-native-select type-native-select behavior-native-select focus-native-select motion-native-select; }
-  .admin-log-section-reset { @apply tone-logreset-outlined layout-history-button shape-history-button type-history-button behavior-history-button effect-history-button motion-history-button; }
+  .admin-log-section-reset { @apply tone-glasslogreset-outlined layout-history-button shape-history-button type-history-button behavior-history-button effect-history-button motion-history-button pattern-glass-button; }
   .admin-log-section-time { @apply tone-supportmuted-plain type-admin-log-time; }
   .admin-log-section-mono { @apply tone-supportinherit-plain type-admin-log-mono; }
   .admin-log-section-output { @apply tone-supportinherit-plain layout-admin-log-truncated shape-admin-log-output type-admin-log-truncated; }

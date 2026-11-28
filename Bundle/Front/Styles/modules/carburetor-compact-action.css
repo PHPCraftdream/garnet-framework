@@ -17,5 +17,5 @@
 @utility motion-compact-action { transition: all 0.15s ease; @apply active:translate-y-px disabled:active:transform-none; }
 
 @layer components {
-  .compact-outline-action { @apply tone-compactaction-outlined layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action motion-compact-action; }
+  .compact-outline-action { @apply tone-glasscompact-outlined layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button-frost; }
 }

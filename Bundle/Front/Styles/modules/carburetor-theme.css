@@ -1,0 +1,43 @@
+/* Global theme colours as Roles of the `theme` family (the product-wide surface, text, border, accent and status colours).
+   Dark values live in carburetor-theme-dark.css. */
+@theme static {
+  --color-theme-page: var(--palette-bg-page);
+  --color-theme-surface: var(--palette-bg-surface);
+  --color-theme-surface-alt: var(--palette-bg-surface-alt);
+  --color-theme-surface-hover: var(--palette-bg-surface-hover);
+  --color-theme-primary: var(--palette-text-primary);
+  --color-theme-secondary: var(--palette-text-secondary);
+  --color-theme-muted: var(--palette-text-muted);
+  --color-theme-inverse: var(--palette-text-inverse);
+  --color-theme-border: var(--palette-border);
+  --color-theme-border-subtle: var(--palette-border-subtle);
+  --color-theme-border-strong: var(--palette-border-strong);
+  --color-theme-accent: var(--palette-accent);
+  --color-theme-accent-hover: var(--palette-accent-hover);
+  --color-theme-accent-subtle: var(--palette-accent-subtle);
+  --color-theme-accent-text: var(--palette-accent-text);
+  --color-theme-success: var(--palette-success);
+  --color-theme-success-subtle: var(--palette-success-subtle);
+  --color-theme-warning: var(--palette-warning);
+  --color-theme-warning-subtle: var(--palette-warning-subtle);
+  --color-theme-danger: var(--palette-danger);
+  --color-theme-danger-subtle: var(--palette-danger-subtle);
+  --color-theme-info: var(--palette-info);
+  --color-theme-info-subtle: var(--palette-info-subtle);
+  --color-theme-status-blue: var(--palette-status-blue);
+  --color-theme-status-blue-bg: var(--palette-status-blue-bg);
+  --color-theme-status-green: var(--palette-status-green);
+  --color-theme-status-green-bg: var(--palette-status-green-bg);
+  --color-theme-status-red: var(--palette-status-red);
+  --color-theme-status-red-bg: var(--palette-status-red-bg);
+  --color-theme-status-yellow: var(--palette-status-yellow);
+  --color-theme-status-yellow-bg: var(--palette-status-yellow-bg);
+  --color-theme-status-orange: var(--palette-status-orange);
+  --color-theme-status-orange-bg: var(--palette-status-orange-bg);
+  --color-theme-status-purple: var(--palette-status-purple);
+  --color-theme-status-purple-bg: var(--palette-status-purple-bg);
+  --color-theme-status-cyan: var(--palette-status-cyan);
+  --color-theme-status-cyan-bg: var(--palette-status-cyan-bg);
+  --color-theme-status-gray: var(--palette-status-gray);
+  --color-theme-status-gray-bg: var(--palette-status-gray-bg);
+}

@@ -1,0 +1,39 @@
+@theme {
+  --color-statusinfo-wash: var(--palette-status-blue-bg);
+  --color-statusinfo-ink: var(--palette-status-blue);
+  --color-statussuccess-wash: var(--palette-status-green-bg);
+  --color-statussuccess-ink: var(--palette-status-green);
+  --color-statusdanger-wash: var(--palette-status-red-bg);
+  --color-statusdanger-ink: var(--palette-status-red);
+  --color-statuswarning-wash: var(--palette-status-yellow-bg);
+  --color-statuswarning-ink: var(--palette-status-yellow);
+  --color-statusnotice-wash: var(--palette-status-orange-bg);
+  --color-statusnotice-ink: var(--palette-status-orange);
+  --color-statusspecial-wash: var(--palette-status-purple-bg);
+  --color-statusspecial-ink: var(--palette-status-purple);
+  --color-statusactive-wash: var(--palette-status-cyan-bg);
+  --color-statusactive-ink: var(--palette-status-cyan);
+  --color-statusmuted-wash: var(--palette-status-gray-bg);
+  --color-statusmuted-ink: var(--palette-status-gray);
+}
+
+
+@utility tone-statusinfo-soft { @apply bg-statusinfo-wash text-statusinfo-ink; }
+@utility tone-statussuccess-soft { @apply bg-statussuccess-wash text-statussuccess-ink; }
+@utility tone-statusdanger-soft { @apply bg-statusdanger-wash text-statusdanger-ink; }
+@utility tone-statuswarning-soft { @apply bg-statuswarning-wash text-statuswarning-ink; }
+@utility tone-statusnotice-soft { @apply bg-statusnotice-wash text-statusnotice-ink; }
+@utility tone-statusspecial-soft { @apply bg-statusspecial-wash text-statusspecial-ink; }
+@utility tone-statusactive-soft { @apply bg-statusactive-wash text-statusactive-ink; }
+@utility tone-statusmuted-soft { @apply bg-statusmuted-wash text-statusmuted-ink; }
+
+@layer components {
+  .status-info { @apply tone-statusinfo-soft; }
+  .status-success { @apply tone-statussuccess-soft; }
+  .status-danger { @apply tone-statusdanger-soft; }
+  .status-warning { @apply tone-statuswarning-soft; }
+  .status-notice { @apply tone-statusnotice-soft; }
+  .status-special { @apply tone-statusspecial-soft; }
+  .status-active { @apply tone-statusactive-soft; }
+  .status-muted { @apply tone-statusmuted-soft; }
+}

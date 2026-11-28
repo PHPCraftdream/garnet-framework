@@ -16,13 +16,15 @@
 @utility layout-form-row-field { @apply sm:col-span-10; }
 @utility behavior-form-error { @apply cursor-default; }
 
+@utility type-form-error { @apply data-[uncontrolled-error=true]:text-[0.875em]; }
+
 @layer components {
   .form-row-start { @apply tone-formrowinherit-plain layout-form-row-start shape-form-row; }
   .form-row-center { @apply tone-formrowinherit-plain layout-form-row-center shape-form-row; }
   .form-row-label { @apply tone-formrowinherit-plain layout-form-row-label shape-form-row-label type-form-row-label effect-form-row-label; }
   .form-row-field { @apply tone-formrowinherit-plain layout-form-row-field; }
   .garnet-form-error {
-    @apply tone-formrowinherit-plain behavior-form-error;
+    @apply tone-formrowinherit-plain behavior-form-error type-form-error;
     &[data-form-row-error="true"] { @apply tone-formrowerror-plain; }
     &[data-uncontrolled-error="true"] { @apply tone-formrowerror-plain; }
   }

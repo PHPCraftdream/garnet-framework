@@ -36,7 +36,8 @@
 @utility layout-radix-select-content { @apply relative z-50 overflow-hidden; }
 @utility shape-radix-select-content { @apply max-h-72 min-w-[8rem] rounded-md border; }
 @utility effect-radix-select-content { @apply shadow-lg; }
-@utility shape-radix-select-viewport { @apply p-1; }
+@utility motion-radix-select-content { @apply data-[popper]:translate-y-1; }
+@utility shape-radix-select-viewport { @apply p-1 data-[popper]:h-[var(--radix-select-trigger-height)] data-[popper]:w-full data-[popper]:min-w-[var(--radix-select-trigger-width)]; }
 @utility layout-radix-select-item { @apply relative flex items-center; }
 @utility shape-radix-select-item { @apply w-full rounded-sm py-1.5 pl-2 pr-8; }
 @utility type-radix-select-item { @apply text-sm; }
@@ -59,7 +60,7 @@
 
 @layer components {
   .radix-select-trigger { @apply tone-radixpanel-interactive layout-radix-select-trigger shape-radix-select-trigger type-radix-select-trigger focus-radix-select-trigger behavior-radix-select-trigger effect-radix-select-trigger; }
-  .radix-select-content { @apply tone-radixpanel-outlined layout-radix-select-content shape-radix-select-content effect-radix-select-content; }
+  .radix-select-content { @apply tone-radixpanel-outlined layout-radix-select-content shape-radix-select-content effect-radix-select-content motion-radix-select-content; }
   .radix-select-viewport { @apply tone-supportinherit-plain shape-radix-select-viewport; }
   .radix-select-item { @apply tone-radixoption-soft layout-radix-select-item shape-radix-select-item type-radix-select-item focus-radix-select-item behavior-radix-select-item effect-radix-select-item; }
   .radix-select-indicator { @apply tone-supportinherit-plain layout-radix-select-indicator shape-radix-select-indicator; }

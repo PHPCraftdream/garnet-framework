@@ -1,0 +1,100 @@
+/* Glass skin: feedback banners and toasts. A frosted panel whose edge, wash and glow take the colour of its variant. */
+
+@utility tone-fbinfo-panel { @apply text-fbinfo-ink bg-fbinfo-wash border-fbinfo-edge glass:bg-fbinfo-wash-glass glass:border-fbinfo-edge-glass glass:from-fbinfo-ink-subtle-glass to-transparent; }
+@utility tone-fbwarn-panel { @apply text-fbwarn-ink bg-fbwarn-wash border-fbwarn-edge glass:bg-fbwarn-wash-glass glass:border-fbwarn-edge-glass glass:from-fbwarn-ink-subtle-glass to-transparent; }
+@utility tone-fbdanger-panel { @apply text-fbdanger-ink bg-fbdanger-wash border-fbdanger-edge glass:bg-fbdanger-wash-glass glass:border-fbdanger-edge-glass glass:from-fbdanger-ink-subtle-glass to-transparent; }
+@utility tone-fbsuccess-panel { @apply text-fbsuccess-ink bg-fbsuccess-wash border-fbsuccess-edge glass:bg-fbsuccess-wash-glass glass:border-fbsuccess-edge-glass glass:from-fbsuccess-ink-subtle-glass to-transparent; }
+
+@utility shape-glass-banner { @apply glass:border glass:rounded-[0.85rem] glass:bg-linear-[135deg_in_srgb] glass:to-60%; }
+@utility effect-glass-fbinfo { @apply glass:backdrop-blur-[13px] glass:backdrop-saturate-[112%] glass:reduced-transparency:backdrop-blur-none glass:reduced-transparency:backdrop-saturate-100 glass:shadow-[0_0_0_1px_var(--color-fbinfo-ring),0_10px_11px_-12px_var(--color-fbinfo-bloom),0_0_9px_-10px_var(--color-fbinfo-halo),inset_0_1px_0_var(--color-fbinfo-sheen)]; }
+@utility effect-glass-fbwarn { @apply glass:backdrop-blur-[13px] glass:backdrop-saturate-[112%] glass:reduced-transparency:backdrop-blur-none glass:reduced-transparency:backdrop-saturate-100 glass:shadow-[0_0_0_1px_var(--color-fbwarn-ring),0_10px_11px_-12px_var(--color-fbwarn-bloom),0_0_10px_-10px_var(--color-fbwarn-halo),inset_0_1px_0_var(--color-fbwarn-sheen)]; }
+@utility effect-glass-fbdanger { @apply glass:backdrop-blur-[13px] glass:backdrop-saturate-[112%] glass:reduced-transparency:backdrop-blur-none glass:reduced-transparency:backdrop-saturate-100 glass:shadow-[0_0_0_1px_var(--color-fbdanger-ring),0_10px_11px_-12px_var(--color-fbdanger-bloom),0_0_10px_-10px_var(--color-fbdanger-halo),inset_0_1px_0_var(--color-fbdanger-sheen)]; }
+@utility effect-glass-fbsuccess { @apply glass:backdrop-blur-[13px] glass:backdrop-saturate-[112%] glass:reduced-transparency:backdrop-blur-none glass:reduced-transparency:backdrop-saturate-100 glass:shadow-[0_0_0_1px_var(--color-fbsuccess-ring),0_10px_11px_-12px_var(--color-fbsuccess-bloom),0_0_10px_-10px_var(--color-fbsuccess-halo),inset_0_1px_0_var(--color-fbsuccess-sheen)]; }
+
+@utility pattern-glass-banner-info { @apply shape-glass-banner effect-glass-fbinfo; }
+@utility pattern-glass-banner-warn { @apply shape-glass-banner effect-glass-fbwarn; }
+@utility pattern-glass-banner-danger { @apply shape-glass-banner effect-glass-fbdanger; }
+@utility pattern-glass-banner-success { @apply shape-glass-banner effect-glass-fbsuccess; }
+
+@utility tone-glasstoast-panel { @apply text-glasstoast-ink bg-glasstoast-wash border-glasstoast-edge glass:text-glasstoast-ink-glass glass:bg-glasstoast-wash-glass glass:border-glasstoast-edge-glass glass:ring-glasstoast-ring-glass; }
+@utility tone-glasstoastbody-plain { @apply text-glasstoastbody-ink glass:text-glasstoastbody-ink-glass; }
+@utility tone-toastprimary-panel { @apply text-toastprimary-ink bg-toastprimary-wash border-toastprimary-edge glass:text-toastprimary-ink-glass glass:bg-toastprimary-wash-glass glass:border-toastprimary-edge-glass glass:from-toastprimary-ink-subtle-glass glass:ring-toastprimary-ring-glass to-transparent; }
+@utility tone-toastdanger-panel { @apply text-toastdanger-ink bg-toastdanger-wash border-toastdanger-edge glass:text-toastdanger-ink-glass glass:bg-toastdanger-wash-glass glass:border-toastdanger-edge-glass glass:from-toastdanger-ink-subtle-glass glass:ring-toastdanger-ring-glass to-transparent; }
+@utility tone-toastsuccess-panel { @apply text-toastsuccess-ink bg-toastsuccess-wash border-toastsuccess-edge glass:text-toastsuccess-ink-glass glass:bg-toastsuccess-wash-glass glass:border-toastsuccess-edge-glass glass:from-toastsuccess-ink-subtle-glass glass:ring-toastsuccess-ring-glass to-transparent; }
+@utility tone-toastwarning-panel { @apply text-toastwarning-ink bg-toastwarning-wash border-toastwarning-edge glass:text-toastwarning-ink-glass glass:bg-toastwarning-wash-glass glass:border-toastwarning-edge-glass glass:from-toastwarning-ink-subtle-glass glass:ring-toastwarning-ring-glass to-transparent; }
+
+@utility shape-glass-toast { @apply glass:border glass:rounded-[0.85rem] glass:bg-linear-[135deg_in_srgb] glass:to-62%; }
+@utility focus-glass-toast { @apply glass:ring-1; }
+@utility effect-glass-toast { @apply glass:backdrop-blur-[13px] glass:backdrop-saturate-[112%] glass:reduced-transparency:backdrop-blur-none glass:reduced-transparency:backdrop-saturate-100 glass:shadow-[0_16px_14px_-10px_var(--color-glasstoast-bloom),0_0_10px_-10px_var(--color-glasstoast-halo),inset_0_1px_0_var(--color-glasstoast-sheen)]; }
+@utility effect-glass-toast-close { @apply glass:[filter:none]; }
+@utility pattern-glass-toast { @apply shape-glass-toast focus-glass-toast effect-glass-toast; }
+
+@theme static {
+  --color-fbinfo-wash-glass: var(--palette-fbinfo-wash-glass);
+  --color-fbinfo-edge-glass: var(--palette-fbinfo-edge-glass);
+  --color-fbinfo-ink-subtle-glass: var(--palette-fbinfo-ink-subtle-glass);
+  --color-fbinfo-ring: var(--palette-fbinfo-ring);
+  --color-fbinfo-bloom: var(--palette-fbinfo-bloom);
+  --color-fbinfo-halo: var(--palette-fbinfo-halo);
+  --color-fbinfo-sheen: var(--palette-fbinfo-sheen);
+  --color-fbwarn-wash-glass: var(--palette-fbwarn-wash-glass);
+  --color-fbwarn-edge-glass: var(--palette-fbwarn-edge-glass);
+  --color-fbwarn-ink-subtle-glass: var(--palette-fbwarn-ink-subtle-glass);
+  --color-fbwarn-ring: var(--palette-fbwarn-ring);
+  --color-fbwarn-bloom: var(--palette-fbwarn-bloom);
+  --color-fbwarn-halo: var(--palette-fbwarn-halo);
+  --color-fbwarn-sheen: var(--palette-fbwarn-sheen);
+  --color-fbdanger-wash-glass: var(--palette-fbdanger-wash-glass);
+  --color-fbdanger-edge-glass: var(--palette-fbdanger-edge-glass);
+  --color-fbdanger-ink-subtle-glass: var(--palette-fbdanger-ink-subtle-glass);
+  --color-fbdanger-ring: var(--palette-fbdanger-ring);
+  --color-fbdanger-bloom: var(--palette-fbdanger-bloom);
+  --color-fbdanger-halo: var(--palette-fbdanger-halo);
+  --color-fbdanger-sheen: var(--palette-fbdanger-sheen);
+  --color-fbsuccess-wash-glass: var(--palette-fbsuccess-wash-glass);
+  --color-fbsuccess-edge-glass: var(--palette-fbsuccess-edge-glass);
+  --color-fbsuccess-ink-subtle-glass: var(--palette-fbsuccess-ink-subtle-glass);
+  --color-fbsuccess-ring: var(--palette-fbsuccess-ring);
+  --color-fbsuccess-bloom: var(--palette-fbsuccess-bloom);
+  --color-fbsuccess-halo: var(--palette-fbsuccess-halo);
+  --color-fbsuccess-sheen: var(--palette-fbsuccess-sheen);
+  --color-glasstoast-ink: var(--palette-current);
+  --color-glasstoast-ink-glass: var(--palette-text-primary);
+  --color-glasstoast-edge: var(--palette-current);
+  --color-glasstoast-edge-glass: var(--palette-glasstoast-edge-glass);
+  --color-glasstoast-wash: var(--palette-transparent);
+  --color-glasstoast-wash-glass: var(--palette-glasstoast-wash-glass);
+  --color-glasstoast-ring-glass: var(--palette-transparent);
+  --color-glasstoast-bloom: var(--palette-glasstoast-bloom);
+  --color-glasstoast-halo: var(--palette-glasstoast-halo);
+  --color-glasstoast-sheen: var(--palette-glasstoast-sheen);
+  --color-glasstoastbody-ink: var(--palette-current);
+  --color-glasstoastbody-ink-glass: var(--palette-text-primary);
+  --color-toastdanger-edge: var(--palette-current);
+  --color-toastdanger-ink-glass: var(--palette-text-primary);
+  --color-toastdanger-wash-glass: var(--palette-toastdanger-wash-glass);
+  --color-toastdanger-edge-glass: var(--palette-toastdanger-edge-glass);
+  --color-toastdanger-ink-subtle-glass: var(--palette-toastdanger-ink-subtle-glass);
+  --color-toastdanger-ring-glass: var(--palette-toastdanger-ring-glass);
+  --color-toastsuccess-edge: var(--palette-current);
+  --color-toastsuccess-ink-glass: var(--palette-text-primary);
+  --color-toastsuccess-wash-glass: var(--palette-toastsuccess-wash-glass);
+  --color-toastsuccess-edge-glass: var(--palette-toastsuccess-edge-glass);
+  --color-toastsuccess-ink-subtle-glass: var(--palette-toastsuccess-ink-subtle-glass);
+  --color-toastsuccess-ring-glass: var(--palette-toastsuccess-ring-glass);
+  --color-toastprimary-edge: var(--palette-current);
+  --color-toastprimary-ink-glass: var(--palette-text-primary);
+  --color-toastprimary-wash-glass: var(--palette-toastprimary-wash-glass);
+  --color-toastprimary-edge-glass: var(--palette-toastprimary-edge-glass);
+  --color-toastprimary-ink-subtle-glass: var(--palette-toastprimary-ink-subtle-glass);
+  --color-toastprimary-ring-glass: var(--palette-transparent);
+  --color-toastwarning-ink: var(--palette-current);
+  --color-toastwarning-ink-glass: var(--palette-text-primary);
+  --color-toastwarning-edge: var(--palette-current);
+  --color-toastwarning-wash: var(--palette-transparent);
+  --color-toastwarning-wash-glass: var(--palette-toastwarning-wash-glass);
+  --color-toastwarning-edge-glass: var(--palette-toastwarning-edge-glass);
+  --color-toastwarning-ink-subtle-glass: var(--palette-toastwarning-ink-subtle-glass);
+  --color-toastwarning-ring-glass: var(--palette-toastwarning-ring-glass);
+}
+

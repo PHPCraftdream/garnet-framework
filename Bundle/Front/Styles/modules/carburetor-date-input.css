@@ -13,10 +13,16 @@
   --color-dateselected-fill: var(--palette-accent);
   --color-dateselected-on-fill: var(--palette-white);
   --color-datelink-ink: var(--palette-accent);
+  --color-datetoday-ink: var(--palette-text-primary);
+  --color-datetoday-wash-hover: var(--palette-bg-surface-alt);
+  --color-datetoday-edge: var(--palette-border);
 }
 
 @utility tone-datefield-outlined { @apply border-datefield-edge bg-datefield-wash text-datefield-ink placeholder:text-datefield-ink-placeholder focus:border-datefield-edge-focus focus:ring-datefield-edge-focus/15; }
 @utility tone-datepopup-outlined { @apply border-datepopup-edge bg-datepopup-wash text-datepopup-ink; }
+@utility tone-datetoday-outlined { @apply border-datetoday-edge text-datetoday-ink hover:bg-datetoday-wash-hover; }
+@utility behavior-date-native { @apply [appearance:textfield]; }
+@utility layout-date-native { @apply [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-clear-button]:hidden [&::-webkit-inner-spin-button]:hidden; }
 @utility tone-dateday-soft { @apply text-dateday-ink hover:bg-dateday-wash-hover; }
 @utility tone-datemuted-plain { @apply text-datemuted-ink; }
 @utility tone-dateselected-solid { @apply bg-dateselected-fill text-dateselected-on-fill hover:bg-dateselected-fill; }
@@ -43,7 +49,7 @@
 @utility type-date-weekdays { @apply text-center text-xs; }
 @utility type-date-weekday { @apply font-medium; }
 @utility layout-date-day { @apply inline-flex items-center justify-center; }
-@utility shape-date-day { @apply h-8 rounded; }
+@utility shape-date-day { @apply h-8 rounded data-[today=true]:border; }
 @utility shape-date-today { @apply border; }
 @utility behavior-date-disabled { @apply cursor-not-allowed; }
 @utility effect-date-disabled { @apply opacity-40; }
@@ -54,7 +60,7 @@
 
 @layer components {
   .cdp-wrapper { @apply tone-supportinherit-plain layout-date-wrapper shape-date-wrapper; }
-  .custom-date-input { @apply layout-date-field shape-date-field type-date-field behavior-date-field tone-datefield-outlined focus-date-field motion-date-field; }
+  .custom-date-input { @apply behavior-date-native layout-date-native layout-date-field shape-date-field type-date-field behavior-date-field tone-datefield-outlined focus-date-field motion-date-field; }
   .cdp-native-input { @apply layout-date-field shape-date-field type-date-field behavior-date-field tone-datefield-outlined focus-date-field motion-date-field; }
   .cdp-popup { @apply layout-date-popup shape-date-popup type-date-popup tone-datepopup-outlined effect-date-popup; }
   .cdp-header { @apply tone-supportinherit-plain layout-date-header shape-date-header; }
@@ -64,6 +70,7 @@
   .cdp-weekday { @apply tone-supportinherit-plain type-date-weekday; }
   .cdp-grid { @apply tone-supportinherit-plain layout-date-grid; }
   .cdp-day { @apply layout-date-day shape-date-day tone-dateday-soft; }
+  .cdp-day[data-today="true"] { @apply tone-datetoday-outlined; }
   .cdp-day[data-outside="true"] { @apply tone-datemuted-plain; }
   .cdp-day[data-selected="true"] { @apply tone-dateselected-solid; }
   .cdp-day[data-disabled="true"] { @apply tone-datemuted-plain; }

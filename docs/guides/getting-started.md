@@ -45,13 +45,11 @@ template's `.oxlintrc.json` enables the same rule for new apps. Its
 `Front`, `Common` and `Dashboard`, configured by the template's
 `.carburetorrc.json`). `npm --prefix FrontBuilder run lint:carburetor` scans
 `Bundle/Front` and the CLI admin front (the vendored `Bundle/Front/ThirdParty/**`
-is ignored in `.carburetorrc.json` and `.oxlintrc.json`). The functional
-stylesheets (`Styles/modules/carburetor-*.css`) are imported by `framework.less`;
-their Garnet roles bridge existing theme variables so custom and dark themes
-keep working. The older global component stylesheets
-(`Styles/modules/components/*.css`) stay as a compatibility layer for
-applications until they migrate — see `docs/reference/legacy-styles-audit.md`
-for which classes the application still uses.
+is ignored in `.carburetorrc.json` and `.oxlintrc.json`). All
+stylesheets (`Styles/modules/carburetor-*.css`, `hot-click.css`) are functional-class files imported by `framework.less`; they
+are all covered by the linter. Colours are Roles over the palette tokens of `carburetor-palette.css`, the dark theme is the
+role overrides in `carburetor-theme-dark.css`, the glass skin (`body.glass-skin`) is the `-glass` state of the Roles and the
+`glass` variant of the Traits (`carburetor-glass*.css`).
 
 DurationSelect accepts `variant="compact"` instead of an arbitrary `className`;
 its default and compact styles follow the framework's `form-select` and

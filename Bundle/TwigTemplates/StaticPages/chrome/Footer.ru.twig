@@ -15,7 +15,7 @@
         {% if columns|length == 1 %}
             <ul class="sp-footer-row">
                 {% for item in columns[0].items %}
-                    <li><a href="{{ item.url }}"{{ item.target_attr | raw }} class="sp-footer-link">{{ item.label }}</a></li>
+                    <li class="sp-footer-row-item"><a href="{{ item.url }}"{{ item.target_attr | raw }} class="sp-footer-link">{{ item.label }}</a></li>
                 {% endfor %}
             </ul>
         {% elseif columns|length >= 2 %}

@@ -10,9 +10,6 @@
 }
 
 @utility tone-toastinherit-plain { @apply text-toastinherit-ink; }
-@utility tone-toastprimary-soft { @apply text-toastprimary-ink bg-toastprimary-wash; }
-@utility tone-toastdanger-soft { @apply text-toastdanger-ink bg-toastdanger-wash; }
-@utility tone-toastsuccess-soft { @apply text-toastsuccess-ink bg-toastsuccess-wash; }
 @utility layout-toast-container { @apply fixed bottom-6 z-[100] flex flex-col gap-2 items-end; right: 5rem; }
 @utility shape-toast-message { @apply rounded-lg min-w-64; }
 @utility layout-toast-message { @apply overflow-hidden; }
@@ -34,20 +31,20 @@
 @layer components {
   .toast-container { @apply tone-toastinherit-plain layout-toast-container; }
   .global-toast-message {
-    @apply tone-toastinherit-plain shape-toast-message layout-toast-message effect-toast-message behavior-toast-message motion-toast-message;
-    &[data-toast-type="primary"] { @apply tone-toastprimary-soft; }
-    &[data-toast-type="danger"] { @apply tone-toastdanger-soft; }
-    &[data-toast-type="success"] { @apply tone-toastsuccess-soft; }
-    &[data-toast-type="warning"] { @apply tone-toastinherit-plain; }
+    @apply tone-glasstoast-panel shape-toast-message layout-toast-message effect-toast-message behavior-toast-message motion-toast-message pattern-glass-toast;
+    &[data-toast-type="primary"] { @apply tone-toastprimary-panel; }
+    &[data-toast-type="danger"] { @apply tone-toastdanger-panel; }
+    &[data-toast-type="success"] { @apply tone-toastsuccess-panel; }
+    &[data-toast-type="warning"] { @apply tone-toastwarning-panel; }
   }
   .local-toast-hidden {
-    @apply tone-toastinherit-plain shape-toast-message layout-toast-message effect-toast-hidden behavior-toast-hidden motion-toast-hidden;
-    &[data-toast-type="primary"] { @apply tone-toastprimary-soft; }
-    &[data-toast-type="danger"] { @apply tone-toastdanger-soft; }
-    &[data-toast-type="success"] { @apply tone-toastsuccess-soft; }
-    &[data-toast-type="warning"] { @apply tone-toastinherit-plain; }
+    @apply tone-glasstoast-panel shape-toast-message layout-toast-message effect-toast-hidden behavior-toast-hidden motion-toast-hidden pattern-glass-toast;
+    &[data-toast-type="primary"] { @apply tone-toastprimary-panel; }
+    &[data-toast-type="danger"] { @apply tone-toastdanger-panel; }
+    &[data-toast-type="success"] { @apply tone-toastsuccess-panel; }
+    &[data-toast-type="warning"] { @apply tone-toastwarning-panel; }
   }
   .global-toast-row { @apply tone-toastinherit-plain layout-toast-row; }
-  .toast-body { @apply tone-toastinherit-plain shape-toast-body type-toast-body; }
-  .global-toast-close { @apply tone-toastinherit-plain layout-toast-close shape-toast-close type-toast-close behavior-toast-close effect-toast-close; }
+  .toast-body { @apply tone-glasstoastbody-plain shape-toast-body type-toast-body; }
+  .global-toast-close { @apply tone-toastinherit-plain layout-toast-close shape-toast-close type-toast-close behavior-toast-close effect-toast-close effect-glass-toast-close; }
 }

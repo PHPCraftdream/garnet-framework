@@ -10,7 +10,7 @@
 
 @utility tone-shellpage-soft { @apply text-shellpage-ink bg-shellpage-wash; }
 @utility tone-shellinherit-plain { @apply text-shellinherit-ink; }
-@utility tone-shellsidebar-outlined { @apply bg-shellsidebar-wash border-shellsidebar-edge; }
+@utility tone-shellsidebar-outlined { @apply bg-shellsidebar-wash border-shellsidebar-edge glass:bg-shellsidebar-wash-glass; }
 @utility tone-shellfooter-outline { @apply text-shellfooter-ink border-shellfooter-edge; }
 @utility layout-shell-page { @apply flex flex-col; }
 @utility shape-shell-page { @apply min-h-screen; }
@@ -32,7 +32,21 @@
 @utility type-app-footer { @apply text-xs; }
 @utility type-app-footer-email { @apply hover:underline; }
 
+@utility shape-maintenance-card { @apply rounded-lg border; }
+@utility layout-maintenance-card { @apply overflow-hidden; }
+@utility effect-maintenance-card { @apply shadow; }
+
+@utility layout-page-swap-incoming { @apply absolute inset-x-0 top-0 bottom-auto z-[1] flex flex-col; }
+@utility shape-page-swap-incoming { @apply min-h-screen; }
+@utility effect-page-swap-incoming { @apply opacity-0 data-[in=true]:opacity-100 motion-reduce:opacity-100; }
+@utility motion-page-swap-incoming { transition: opacity 0.28s ease; @apply will-change-[opacity] motion-reduce:transition-none; }
+
+@utility shape-main-container { @apply [body:has(.support-widget-fab)_&]:max-md:pb-[5.5rem]; }
+
 @layer components {
+  .main-container { @apply tone-shellinherit-plain shape-main-container; }
+  .page-swap-incoming { @apply tone-shellinherit-plain layout-page-swap-incoming shape-page-swap-incoming effect-page-swap-incoming motion-page-swap-incoming; }
+  .maintenance-card { @apply tone-cardsurface-outlined shape-maintenance-card layout-maintenance-card effect-maintenance-card; }
   .shell-page { @apply tone-shellpage-soft layout-shell-page shape-shell-page type-shell-page; }
   .shell-flow { @apply tone-shellinherit-plain layout-shell-flow; }
   .shell-column { @apply tone-shellinherit-plain layout-shell-column shape-shell-column; }
@@ -40,7 +54,7 @@
   .shell-main-padded { @apply tone-shellinherit-plain layout-shell-column shape-shell-column shape-shell-main-padding; }
   .mobile-menu-mount { @apply tone-shellinherit-plain layout-shell-mount; }
   .app-topbar { @apply tone-shellinherit-plain layout-app-topbar shape-app-topbar; }
-  .app-sidebar { @apply tone-shellsidebar-outlined layout-app-sidebar shape-app-sidebar; }
+  .app-sidebar { @apply tone-shellsidebar-outlined layout-app-sidebar shape-app-sidebar effect-glass-chrome; }
   .app-footer { @apply tone-shellfooter-outline layout-app-footer shape-app-footer type-app-footer; }
   .app-footer-email { @apply tone-garnetaccent-plain type-app-footer-email; }
 }

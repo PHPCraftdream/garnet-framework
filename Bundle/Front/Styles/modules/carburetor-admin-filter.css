@@ -1,16 +1,23 @@
+@theme {
+  --color-filtercell-ink: var(--palette-text-muted);
+}
+
 @utility layout-admin-bookings-filters {
-  @apply grid items-end gap-2;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  @apply grid items-end gap-2 grid-cols-[repeat(auto-fit,minmax(160px,1fr))] max-[640px]:grid-cols-1;
 }
 @utility shape-admin-bookings-filters { @apply mb-4; }
-@utility layout-admin-filter-cell { @apply [.admin-bookings-filters_&]:flex [.admin-bookings-filters_&]:flex-col; }
-@utility shape-admin-filter-cell { @apply [.admin-bookings-filters_&]:min-w-0; }
-@utility layout-admin-filter-actions { @apply [.admin-bookings-filters_&]:flex [.admin-bookings-filters_&]:items-end [.admin-bookings-filters_&]:justify-end; }
+@utility tone-filtercell-plain { @apply [&_label]:text-filtercell-ink; }
+@utility layout-admin-filter-cell { @apply flex flex-col; }
+@utility shape-admin-filter-cell { @apply min-w-0; }
+@utility layout-admin-filter-inner { @apply [&_label]:block; }
+@utility shape-admin-filter-inner { @apply [&_label]:mb-1 [&_input]:w-full [&_select]:w-full; }
+@utility type-admin-filter-inner { @apply [&_label]:text-xs [&_input]:text-sm [&_select]:text-sm; }
+@utility layout-admin-filter-actions { @apply [.admin-bookings-filters_&]:flex [.admin-bookings-filters_&]:items-end [.admin-bookings-filters_&]:justify-end [.admin-log-filters_&]:flex [.admin-log-filters_&]:items-center [.admin-log-filters_&]:gap-2 [.admin-log-filters_&]:flex-wrap; }
 
 @layer components {
   .admin-bookings-filters { @apply tone-supportinherit-plain layout-admin-bookings-filters shape-admin-bookings-filters; }
-  .filter-cell { @apply tone-supportinherit-plain layout-admin-filter-cell shape-admin-filter-cell; }
+  .filter-cell { @apply tone-filtercell-plain layout-admin-filter-cell shape-admin-filter-cell layout-admin-filter-inner shape-admin-filter-inner type-admin-filter-inner; }
   .filter-actions { @apply tone-supportinherit-plain layout-admin-filter-actions; }
   .admin-filter-field { @apply tone-garnetfield-outlined shape-native-control shape-native-field layout-native-select type-native-select focus-native-select motion-native-select; }
-  .admin-filter-reset { @apply tone-confirmsecondary-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action; }
+  .admin-filter-reset { @apply tone-glasssecondary-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button-frost; }
 }

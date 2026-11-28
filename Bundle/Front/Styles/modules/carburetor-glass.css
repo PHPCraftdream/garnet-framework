@@ -1,0 +1,105 @@
+/* Glass skin: frosted-glass look of the panels, chrome and drawer.
+   The skin is on while an ancestor carries .glass-skin (HtmlLayout puts it on <body>): colours are the
+   `-glass` state of each family's Roles, the frost and glow are Traits that act only under the `glass` variant. */
+
+@custom-variant glass (.glass-skin &);
+@custom-variant dark-glass ([data-theme=dark] .glass-skin &);
+@custom-variant reduced-transparency (@media (prefers-reduced-transparency: reduce));
+@custom-variant dark-theme ([data-theme=dark] &);
+
+/* Tones: flat colours at rest, frosted ones under .glass-skin */
+@utility tone-glasscard-outlined { @apply border-glasscard-edge bg-glasscard-wash glass:border-glasscard-edge-glass glass:bg-glasscard-wash-glass; }
+@utility tone-glasshero-panel { @apply border-glasshero-edge bg-glasshero-wash from-glasshero-ink to-glasshero-ink-subtle glass:border-glasshero-edge-glass glass:bg-glasshero-wash-glass; }
+@utility tone-glassplain-outlined { @apply text-glassplain-ink border-glassplain-edge bg-glassplain-wash glass:border-glassplain-edge-glass glass:bg-glassplain-wash-glass; }
+@utility tone-glasswelcome-panel { @apply border-glasswelcome-edge bg-glasswelcome-wash from-glasswelcome-ink to-transparent glass:border-glasswelcome-edge-glass glass:bg-glasswelcome-wash-glass glass:from-glasswelcome-ink-glass; }
+@utility tone-glasschrome-outlined { @apply border-glasschrome-edge bg-glasschrome-wash glass:bg-glasschrome-wash-glass; }
+@utility tone-glassnav-outlined { @apply border-glassnav-edge bg-glassnav-wash glass:bg-glassnav-wash-glass; }
+@utility tone-glassfooter-outlined { @apply border-glassfooter-edge bg-glassfooter-wash glass:bg-glassfooter-wash-glass; }
+@utility tone-glassdrawer-outlined { @apply border-glassdrawer-edge bg-glassdrawer-wash glass:bg-glassdrawer-wash-glass; }
+
+/* Traits */
+@utility shape-glass-panel { @apply glass:border; }
+@utility effect-glass-panel-frost { @apply glass:backdrop-blur-[12px] glass:backdrop-saturate-[112%] glass:reduced-transparency:backdrop-blur-none glass:reduced-transparency:backdrop-saturate-100; }
+@utility effect-glass-panel-glow { @apply glass:shadow-[0_0_0_1px_var(--color-glasspanel-ring),0_10px_11px_-14px_var(--color-glasspanel-bloom),0_0_10px_-10px_var(--color-glasspanel-halo),inset_0_1px_0_var(--color-glasspanel-sheen)]; }
+@utility effect-glass-panel-glow-dark { @apply dark-glass:shadow-[0_0_0_1px_var(--color-glasspanel-ring),0_12px_12px_-14px_var(--color-glasspanel-bloom),0_0_11px_-10px_var(--color-glasspanel-halo),inset_0_1px_0_var(--color-glasspanel-sheen)]; }
+@utility effect-glass-panel-hover { @apply glass:hover:shadow-[0_0_0_1px_var(--color-glasspanel-ring-hover),0_14px_14px_-14px_var(--color-glasspanel-bloom-hover),0_0_12px_-8px_var(--color-glasspanel-halo-hover),inset_0_1px_0_var(--color-glasspanel-sheen-hover)] dark-glass:hover:shadow-[0_0_0_1px_var(--color-glasspanel-ring),0_12px_12px_-14px_var(--color-glasspanel-bloom),0_0_11px_-10px_var(--color-glasspanel-halo),inset_0_1px_0_var(--color-glasspanel-sheen)]; }
+@utility motion-glass-panel { @apply glass:transition-[box-shadow,transform] glass:duration-250 glass:ease-[ease]; }
+@utility effect-glass-chrome { @apply glass:backdrop-blur-[18px] glass:backdrop-saturate-[120%]; }
+@utility effect-glass-drawer { @apply glass:backdrop-blur-[22px] glass:backdrop-saturate-[140%]; }
+@utility effect-glass-section { @apply glass:backdrop-blur-[10px] glass:backdrop-saturate-[110%]; }
+@utility shape-glass-welcome-wash { @apply glass:bg-linear-[135deg_in_srgb] glass:to-55%; }
+@utility type-glass-ring { @apply glass:before:content-['']; }
+@utility layout-glass-ring { @apply glass:relative glass:before:absolute glass:before:inset-0; }
+@utility shape-glass-ring { @apply glass:before:rounded-[inherit] glass:before:p-px glass:before:bg-[linear-gradient(135deg,var(--color-glassring-ink),var(--color-glassring-ink-subtle)_45%,transparent_70%)]; }
+@utility effect-glass-ring { @apply glass:before:[-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] glass:before:[mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] glass:before:[-webkit-mask-composite:xor] glass:before:[mask-composite:exclude]; }
+@utility behavior-glass-ring { @apply glass:before:pointer-events-none; }
+
+/* Page backdrop: two fixed layers behind the content. ::before is soft coloured "aurora" blobs, ::after a repeating
+   triangular grid with a fractal-noise grain; the frosted panels blur both, which is what makes the glass read. */
+@utility tone-glassaurora-plain { @apply text-inherit; }
+@utility type-glass-backdrop { @apply before:content-[''] after:content-['']; }
+@utility layout-glass-backdrop { @apply before:fixed before:inset-0 before:z-[-2] after:fixed after:inset-0 after:z-[-1]; }
+@utility behavior-glass-backdrop { @apply before:pointer-events-none after:pointer-events-none; }
+@utility shape-glass-backdrop { @apply before:bg-[radial-gradient(38rem_38rem_at_8%_4%,var(--color-glassaurora-ink),transparent_60%),radial-gradient(34rem_34rem_at_92%_0%,var(--color-glassaurora-ink-subtle),transparent_60%),radial-gradient(42rem_42rem_at_80%_100%,var(--color-glassaurora-wash),transparent_62%)] after:bg-[url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2744%27%20height=%2776.21%27%3E%3Cpath%20d=%27M0%200H44M0%2038.1H44M0%200L22%2038.1M44%200L22%2038.1M22%2038.1L0%2076.21M22%2038.1L44%2076.21%27%20stroke=%27%236f6da6%27%20stroke-opacity=%270.16%27%20stroke-width=%271%27%20fill=%27none%27/%3E%3C/svg%3E),url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27160%27%20height=%27160%27%3E%3Cfilter%20id=%27n%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.85%27%20numOctaves=%272%27%20stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url%28%23n%29%27%20opacity=%270.6%27/%3E%3C/svg%3E)] after:bg-size-[44px_76.21px,160px_160px]; }
+@utility effect-glass-backdrop { @apply after:opacity-[0.38] dark-theme:after:opacity-40; }
+
+/* Patterns */
+@utility pattern-glass-panel { @apply shape-glass-panel effect-glass-panel-frost effect-glass-panel-glow effect-glass-panel-glow-dark motion-glass-panel; }
+@utility pattern-glass-panel-hover { @apply shape-glass-panel effect-glass-panel-frost effect-glass-panel-glow effect-glass-panel-glow-dark effect-glass-panel-hover motion-glass-panel; }
+@utility pattern-glass-welcome { @apply shape-glass-panel effect-glass-panel-frost effect-glass-panel-glow effect-glass-panel-glow-dark motion-glass-panel shape-glass-welcome-wash type-glass-ring layout-glass-ring shape-glass-ring effect-glass-ring behavior-glass-ring; }
+
+@theme static {
+  --color-glasscard-edge: var(--palette-border);
+  --color-glasscard-edge-glass: var(--palette-glasscard-edge-glass);
+  --color-glasscard-wash: var(--palette-bg-surface);
+  --color-glasscard-wash-glass: var(--palette-glasscard-wash-glass);
+  --color-glasswelcome-edge: var(--palette-border);
+  --color-glasswelcome-edge-glass: var(--palette-glasswelcome-edge-glass);
+  --color-glasswelcome-wash: var(--palette-bg-surface);
+  --color-glasswelcome-wash-glass: var(--palette-glasswelcome-wash-glass);
+  --color-glasswelcome-ink: var(--palette-transparent);
+  --color-glasswelcome-ink-glass: var(--palette-glasswelcome-ink-glass);
+  --color-glasshero-edge: var(--palette-border);
+  --color-glasshero-edge-glass: var(--palette-glasshero-edge-glass);
+  --color-glasshero-wash: var(--palette-transparent);
+  --color-glasshero-wash-glass: var(--palette-glasshero-wash-glass);
+  --color-glassplain-ink: var(--palette-current);
+  --color-glassplain-edge: var(--palette-current);
+  --color-glassplain-edge-glass: var(--palette-glassplain-edge-glass);
+  --color-glassplain-wash: var(--palette-transparent);
+  --color-glassplain-wash-glass: var(--palette-glassplain-wash-glass);
+  --color-glasspanel-ring: var(--palette-glasspanel-ring);
+  --color-glasspanel-ring-hover: var(--palette-glasspanel-ring-hover);
+  --color-glasspanel-bloom: var(--palette-glasspanel-bloom);
+  --color-glasspanel-bloom-hover: var(--palette-glasspanel-bloom-hover);
+  --color-glasspanel-halo: var(--palette-glasspanel-halo);
+  --color-glasspanel-halo-hover: var(--palette-glasspanel-halo-hover);
+  --color-glasspanel-sheen: var(--palette-glasspanel-sheen);
+  --color-glasspanel-sheen-hover: var(--palette-glasspanel-sheen-hover);
+  --color-glassring-ink: var(--palette-glassring-ink);
+  --color-glassring-ink-subtle: var(--palette-glassring-ink-subtle);
+  --color-glasschrome-edge: var(--palette-border);
+  --color-glasschrome-wash: var(--palette-bg-surface);
+  --color-glasschrome-wash-glass: var(--palette-glasschrome-wash-glass);
+  --color-glassnav-edge: var(--palette-border);
+  --color-glassnav-wash: var(--palette-transparent);
+  --color-glassnav-wash-glass: var(--palette-glassnav-wash-glass);
+  --color-glassfooter-edge: var(--palette-border-subtle);
+  --color-glassfooter-wash: var(--palette-transparent);
+  --color-glassfooter-wash-glass: var(--palette-glassfooter-wash-glass);
+  --color-glassdrawer-edge: var(--palette-border);
+  --color-glassdrawer-wash: var(--palette-bg-surface);
+  --color-glassdrawer-wash-glass: var(--palette-glassdrawer-wash-glass);
+  --color-shellsidebar-wash-glass: var(--palette-shellsidebar-wash-glass);
+  --color-sectionsoft-edge-glass: var(--palette-sectionsoft-edge-glass);
+  --color-pageeditorpanel-edge-glass: var(--palette-pageeditorpanel-edge-glass);
+  --color-glasshero-ink: var(--palette-glasshero-ink);
+  --color-glasshero-ink-subtle: var(--palette-bg-surface);
+  --color-glassaurora-ink: var(--palette-glassaurora-ink);
+  --color-glassaurora-ink-subtle: var(--palette-glassaurora-ink-subtle);
+  --color-glassaurora-wash: var(--palette-glassaurora-wash);
+}
+
+@layer components {
+  .glass-skin { @apply tone-glassaurora-plain type-glass-backdrop layout-glass-backdrop behavior-glass-backdrop shape-glass-backdrop effect-glass-backdrop; }
+}

@@ -67,9 +67,9 @@
   .user-preview-bio { @apply tone-supportprimary-plain shape-preview-row type-preview-bio; }
   .user-preview-label { @apply tone-supportsecondary-plain; }
   .user-preview-stats { @apply tone-supportinherit-plain layout-preview-stats shape-preview-stats; }
-  .user-preview-stat { @apply tone-cardsurface-outlined shape-preview-stat type-preview-stat; }
+  .user-preview-stat { @apply tone-glasscard-outlined shape-preview-stat type-preview-stat pattern-glass-panel; }
   .user-preview-stat-value { @apply tone-supportinherit-plain type-preview-stat-value; }
   .user-preview-stat-label { @apply tone-supportmuted-plain shape-preview-stat-label type-preview-stat-label; }
   .user-preview-actions { @apply tone-supportinherit-plain layout-preview-actions; }
-  .user-preview-action { @apply tone-compactaction-outlined layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action motion-compact-action; }
+  .user-preview-action { @apply tone-glasscompact-outlined layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button-frost; }
 }

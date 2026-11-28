@@ -1,0 +1,21 @@
+/* Grid.js tables of GridTable: the container, its cells and the clickable row controls. Grid.js ships unlayered CSS,
+   so the cell padding is important. */
+@utility tone-gridcontainer-plain { @apply text-inherit; }
+@utility tone-gridjsth-plain { @apply text-gridjsth-ink; }
+@utility tone-gridjstd-plain { @apply text-inherit; }
+@utility tone-garnetcontrol-plain { @apply text-inherit; }
+@utility type-grid-container { @apply text-[14px]; }
+@utility shape-grid-cell { @apply pt-2.5! pr-[5px]! pb-2.5! pl-2.5!; }
+@utility behavior-garnet-control { @apply cursor-pointer; }
+
+@layer components {
+  .grid-container { @apply tone-gridcontainer-plain type-grid-container; }
+  .gridjs-th { @apply tone-gridjsth-plain shape-grid-cell; }
+  .gridjs-td { @apply tone-gridjstd-plain shape-grid-cell; }
+  .garnet-control { @apply tone-garnetcontrol-plain behavior-garnet-control; }
+}
+
+@theme static {
+  --color-gridjsth-ink: var(--palette-gridjsth-ink);
+}
+

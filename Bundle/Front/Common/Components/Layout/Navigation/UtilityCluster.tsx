@@ -59,7 +59,7 @@ export const UtilityCluster: React.FC<UtilityClusterProps> = ({
                 aria-current={balanceActive ? 'page' : undefined}
                 aria-label={`${balanceLabel}: ${formatRub(balance)} ₽`}
             >
-                <UtilityBalanceParts amount={formatRub(balance)} />
+                <UtilityBalanceParts amount={formatRub(balance)} current={balanceActive} />
             </a>
 
             <UtilityIconButton

@@ -1,0 +1,75 @@
+/* Glass skin: buttons. Hairline edge and glow on hover for every button, a frosted fill for the quiet ones, a gradient
+   fill with a permanent glow for the primary one. Flat colours at rest, the `-glass` Roles under .glass-skin. */
+
+@utility tone-glassprimary-solid { @apply bg-glassprimary-fill text-glassprimary-on-fill hover:bg-glassprimary-fill-hover border-transparent from-glassprimary-fill to-glassprimary-fill-subtle glass:border-glassprimary-edge-glass glass:hover:from-glassprimary-fill-hover glass:hover:to-glassprimary-fill-subtle-hover; }
+@utility tone-glasssecondary-solid { @apply border-transparent bg-glasssecondary-fill text-glasssecondary-on-fill hover:bg-glasssecondary-fill-hover glass:border-glasssecondary-edge-glass glass:bg-glasssecondary-fill-glass glass:hover:bg-glasssecondary-fill-glass glass:text-glasssecondary-on-fill-glass glass:hover:text-glasssecondary-on-fill-glass; }
+@utility tone-glassdanger-solid { @apply border-transparent bg-glassdanger-fill text-glassdanger-on-fill hover:bg-glassdanger-fill-hover glass:border-glassdanger-edge-glass; }
+@utility tone-glasssuccess-solid { @apply border-transparent bg-glasssuccess-fill text-glasssuccess-on-fill hover:bg-glasssuccess-fill-hover glass:border-glasssuccess-edge-glass; }
+@utility tone-glasscompact-outlined { @apply border-glasscompact-edge text-glasscompact-ink bg-transparent hover:bg-glasscompact-wash-hover hover:text-glasscompact-ink-hover glass:border-glasscompact-edge-glass glass:bg-glasscompact-wash-glass glass:hover:bg-glasscompact-wash-hover glass:hover:text-glasscompact-ink-hover glass:hover:border-glasscompact-edge-hover glass:focus-visible:bg-glasscompact-wash-focus-visible glass:focus-visible:text-glasscompact-ink-focus-visible glass:focus-visible:border-glasscompact-edge-focus-visible; }
+@utility tone-glasslogreset-outlined { @apply border-glasslogreset-edge text-glasslogreset-ink bg-transparent hover:border-glasslogreset-edge-hover hover:text-glasslogreset-ink-hover hover:bg-glasslogreset-wash-hover glass:border-glasslogreset-edge-glass; }
+
+@utility shape-glass-button { @apply glass:border; }
+@utility shape-glass-button-primary { @apply glass:border glass:bg-linear-[135deg_in_srgb]; }
+@utility effect-glass-button { @apply glass:hover:shadow-[0_0_0_1px_var(--color-glassbutton-ring-hover),0_6px_7px_-8px_var(--color-glassbutton-bloom-hover),0_0_6px_-6px_var(--color-glassbutton-halo-hover)]; }
+@utility effect-glass-button-frost { @apply glass:backdrop-blur-[8px] glass:backdrop-saturate-[110%] glass:reduced-transparency:backdrop-blur-none glass:reduced-transparency:backdrop-saturate-100; }
+@utility effect-glass-button-primary { @apply glass:shadow-[0_6px_7px_-6px_var(--color-glassprimary-bloom),0_0_7px_-8px_var(--color-glassprimary-halo),inset_0_1px_0_var(--color-glassprimary-sheen)] glass:hover:shadow-[0_8px_8px_-6px_var(--color-glassprimary-bloom-hover),0_0_10px_-6px_var(--color-glassprimary-halo-hover),inset_0_1px_0_var(--color-glassprimary-sheen-hover)] glass:hover:brightness-[1.04]; }
+@utility motion-glass-button { @apply glass:transition-[box-shadow,filter,transform] glass:ease-[ease] glass:[transition-duration:180ms,180ms,120ms]; }
+
+@utility pattern-glass-button { @apply shape-glass-button effect-glass-button motion-glass-button; }
+@utility pattern-glass-button-frost { @apply shape-glass-button effect-glass-button effect-glass-button-frost motion-glass-button; }
+@utility pattern-glass-button-primary { @apply shape-glass-button-primary effect-glass-button-primary motion-glass-button; }
+
+@theme static {
+  --color-glassprimary-fill: var(--palette-accent);
+  --color-glassprimary-fill-hover: var(--palette-accent-hover);
+  --color-glassprimary-on-fill: var(--palette-accent-text);
+  --color-glassprimary-fill-subtle: var(--palette-glassprimary-fill-subtle);
+  --color-glassprimary-fill-subtle-hover: var(--palette-glassprimary-fill-subtle-hover);
+  --color-glassprimary-edge-glass: var(--palette-glassprimary-edge-glass);
+  --color-glassprimary-bloom: var(--palette-glassprimary-bloom);
+  --color-glassprimary-halo: var(--palette-glassprimary-halo);
+  --color-glassprimary-sheen: var(--palette-glassprimary-sheen);
+  --color-glassprimary-bloom-hover: var(--palette-glassprimary-bloom-hover);
+  --color-glassprimary-halo-hover: var(--palette-glassprimary-halo-hover);
+  --color-glassprimary-sheen-hover: var(--palette-glassprimary-sheen-hover);
+  --color-glasssecondary-fill: var(--palette-gray-500);
+  --color-glasssecondary-fill-hover: var(--palette-gray-600);
+  --color-glasssecondary-on-fill: var(--palette-white);
+  --color-glasssecondary-fill-glass: var(--palette-glasssecondary-fill-glass);
+  --color-glasssecondary-on-fill-glass: var(--palette-text-primary);
+  --color-glasssecondary-edge-glass: var(--palette-glasssecondary-edge-glass);
+  --color-glassdanger-fill: var(--palette-red-600);
+  --color-glassdanger-fill-hover: var(--palette-red-700);
+  --color-glassdanger-on-fill: var(--palette-white);
+  --color-glassdanger-edge-glass: var(--palette-glassdanger-edge-glass);
+  --color-glasssuccess-fill: var(--palette-green-600);
+  --color-glasssuccess-fill-hover: var(--palette-green-700);
+  --color-glasssuccess-on-fill: var(--palette-white);
+  --color-glasssuccess-edge-glass: var(--palette-glasssuccess-edge-glass);
+  --color-glasscompact-ink: var(--palette-accent);
+  --color-glasscompact-ink-hover: var(--palette-accent-text);
+  --color-glasscompact-edge: var(--palette-accent);
+  --color-glasscompact-edge-hover: var(--palette-accent);
+  --color-glasscompact-wash-hover: var(--palette-accent);
+  --color-glasscompact-edge-glass: var(--palette-glasscompact-edge-glass);
+  --color-glasscompact-wash-glass: var(--palette-glasscompact-wash-glass);
+  --color-glasslogreset-edge: var(--palette-border-strong);
+  --color-glasslogreset-edge-hover: var(--palette-gray-400);
+  --color-glasslogreset-ink: var(--palette-text-muted);
+  --color-glasslogreset-ink-hover: var(--palette-text-secondary);
+  --color-glasslogreset-wash-hover: var(--palette-bg-surface-hover);
+  --color-glasslogreset-edge-glass: var(--palette-glasslogreset-edge-glass);
+  --color-glassbutton-ring-hover: var(--palette-glassbutton-ring-hover);
+  --color-glassbutton-bloom-hover: var(--palette-glassbutton-bloom-hover);
+  --color-glassbutton-halo-hover: var(--palette-glassbutton-halo-hover);
+  --color-fgwarning-edge-glass: var(--palette-fgwarning-edge-glass);
+  --color-garnetattachment-edge-glass: var(--palette-garnetattachment-edge-glass);
+  --color-photobutton-edge-glass: var(--palette-photobutton-edge-glass);
+  --color-historybutton-wash: var(--palette-transparent);
+  --color-historybutton-edge-glass: var(--palette-historybutton-edge-glass);
+  --color-historybutton-wash-glass: var(--palette-historybutton-wash-glass);
+  --color-glasscompact-wash-focus-visible: var(--palette-accent);
+  --color-glasscompact-ink-focus-visible: var(--palette-accent-text);
+  --color-glasscompact-edge-focus-visible: var(--palette-accent);
+}
+

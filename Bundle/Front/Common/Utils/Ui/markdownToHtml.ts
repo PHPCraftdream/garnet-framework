@@ -7,7 +7,7 @@ const SAFE_URI = /^(?:(?:https?|mailto|tel):|\/|#|\?)/i;
 
 /** Converts a page slug token to a safe-path anchor snippet. */
 function pageLink(_: string, slug: string): string {
-    return `<a href="${appUrl('/page/view~' + slug)}" class="text-accent">${slug}</a>`;
+    return `<a href="${appUrl('/page/view~' + slug)}" class="md-preview-link">${slug}</a>`;
 }
 
 /** Removes the markdown quote prefix from a line. */
@@ -18,31 +18,31 @@ function blockquoteLine(line: string): string {
 /** Converts a markdown blockquote into blockquote markup. */
 function blockquote(match: string): string {
     const lines = match.trim().split('\n').map(blockquoteLine);
-    return '<blockquote>' + lines.join('<br/>') + '</blockquote>';
+    return '<blockquote class="md-preview-quote">' + lines.join('<br/>') + '</blockquote>';
 }
 
 /** Converts a markdown unordered-list line to an item. */
 function unorderedItem(line: string): string {
     const text = line.replace(/^[-*]\s+/, '');
-    return `<li>${text}</li>`;
+    return `<li class="md-preview-item">${text}</li>`;
 }
 
 /** Wraps markdown unordered-list lines in a list element. */
 function unorderedList(match: string): string {
     const items = match.trim().split('\n').map(unorderedItem).join('');
-    return `<ul>${items}</ul>`;
+    return `<ul class="md-preview-bullets">${items}</ul>`;
 }
 
 /** Converts a markdown ordered-list line to an item. */
 function orderedItem(line: string): string {
     const text = line.replace(/^\d+\.\s+/, '');
-    return `<li>${text}</li>`;
+    return `<li class="md-preview-item">${text}</li>`;
 }
 
 /** Wraps markdown ordered-list lines in a list element. */
 function orderedList(match: string): string {
     const items = match.trim().split('\n').map(orderedItem).join('');
-    return `<ol>${items}</ol>`;
+    return `<ol class="md-preview-numbers">${items}</ol>`;
 }
 
 /** Wraps a plain-text markdown block in a paragraph when needed. */
@@ -54,7 +54,7 @@ function paragraph(block: string): string {
         return block;
     }
     // Single newlines within a paragraph become <br>
-    return '<p>' + block.replace(/\n/g, '<br/>') + '</p>';
+    return '<p class="md-preview-paragraph">' + block.replace(/\n/g, '<br/>') + '</p>';
 }
 
 /**
@@ -70,18 +70,18 @@ function markdownToHtml(md: string): string {
 
     html = html
         // Headings: ### before ## (more specific first)
-        .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-        .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+        .replace(/^### (.+)$/gm, '<h3 class="md-preview-h3">$1</h3>')
+        .replace(/^## (.+)$/gm, '<h2 class="md-preview-h2">$1</h2>')
         // Bold: **text** or __text__
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/__(.+?)__/g, '<strong>$1</strong>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="md-preview-strong">$1</strong>')
+        .replace(/__(.+?)__/g, '<strong class="md-preview-strong">$1</strong>')
         // Italic: *text* or _text_ (but not inside **)
-        .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>')
-        .replace(/(?<!_)_(?!_)(.+?)(?<!_)_(?!_)/g, '<em>$1</em>')
+        .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em class="md-preview-emphasis">$1</em>')
+        .replace(/(?<!_)_(?!_)(.+?)(?<!_)_(?!_)/g, '<em class="md-preview-emphasis">$1</em>')
         // Links: [text](url)
-        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a class="md-preview-link" href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
         // Horizontal rule: --- or *** or ___
-        .replace(/^(---|\*\*\*|___)\s*$/gm, '<hr/>')
+        .replace(/^(---|\*\*\*|___)\s*$/gm, '<hr class="md-preview-rule"/>')
     ;
 
     // Blockquotes: > text

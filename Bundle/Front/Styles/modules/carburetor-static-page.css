@@ -4,8 +4,8 @@
   --color-staticpagenotice-edge: var(--palette-border);
   --color-staticpagenotice-wash: var(--palette-bg-surface-alt);
   --color-staticpagechrome-edge: var(--palette-border-subtle);
-  --color-staticpagenav-edge: var(--palette-border);
   --color-staticpagelink-ink: var(--palette-text-secondary);
+  --color-staticpagelink-ink-hover: var(--palette-accent-hover);
   --color-staticpagenavlink-ink: var(--palette-text-secondary);
   --color-staticpagenavlink-ink-hover: var(--palette-accent);
   --color-staticpagemenu-edge: var(--palette-border-subtle);
@@ -14,6 +14,7 @@
   --color-staticpagesecondary-ink: var(--palette-text-secondary);
   --color-staticpagecopyright-ink: var(--palette-text-muted);
   --color-staticpagecopyright-edge: var(--palette-border-subtle);
+  --color-spfooterbullet-ink: var(--palette-text-muted);
 }
 
 @custom-variant sp-nav-open (.sp-nav-toggle:checked ~ .sp-nav-inner &);
@@ -30,8 +31,7 @@
 @utility shape-static-page-block-heading { @apply mt-6 mb-3; }
 @utility type-static-page-block-heading { @apply text-xl font-semibold; }
 @utility tone-staticpagechrome-outline { @apply border-staticpagechrome-edge; }
-@utility tone-staticpagenav-outline { @apply border-staticpagenav-edge; }
-@utility tone-staticpagelink-plain { @apply text-staticpagelink-ink; }
+@utility tone-staticpagelink-plain { @apply text-staticpagelink-ink hover:text-staticpagelink-ink-hover; }
 @utility tone-staticpagenavlink-plain { @apply text-staticpagenavlink-ink hover:text-staticpagenavlink-ink-hover; }
 @utility tone-staticpagemenu-outlined { @apply max-md:sp-nav-open:border-staticpagemenu-edge max-md:sp-nav-open:bg-staticpagemenu-wash; }
 @utility tone-staticpagebar-solid { @apply bg-staticpagebar-fill; }
@@ -56,7 +56,7 @@
 @utility layout-sp-nav-burger-bar { @apply block; }
 @utility shape-sp-nav-burger-bar { @apply h-0.5 w-5 rounded; }
 @utility motion-sp-nav-burger-bar { @apply transition-all sp-nav-open:nth-1:[transform:translateY(7px)_rotate(45deg)] sp-nav-open:nth-3:[transform:translateY(-7px)_rotate(-45deg)]; }
-@utility effect-sp-nav-menu-open { @apply max-md:sp-nav-open:shadow-[0_6px_14px_-8px_color-mix(in_srgb,var(--color-accent)_45%,transparent)] max-md:sp-nav-open:backdrop-blur-[12px] max-md:sp-nav-open:backdrop-saturate-[1.4]; }
+@utility effect-sp-nav-menu-open { @apply max-md:sp-nav-open:shadow-[0_6px_14px_-8px_color-mix(in_srgb,var(--color-theme-accent)_45%,transparent)] max-md:sp-nav-open:backdrop-blur-[12px] max-md:sp-nav-open:backdrop-saturate-[1.4]; }
 @utility effect-sp-nav-burger-bar { @apply sp-nav-open:nth-2:opacity-0; }
 @utility shape-sp-footer { @apply border-t mt-auto pt-6 pb-4 px-4; }
 @utility shape-sp-footer-inner { @apply max-w-5xl mx-auto; }
@@ -68,6 +68,10 @@
 @utility type-sp-footer-links { @apply list-none; }
 @utility shape-sp-footer-copyright { @apply pt-4 border-t; }
 @utility type-sp-footer-copyright { @apply text-xs text-center; }
+@utility tone-spfooterbullet-plain { @apply [&:not(:first-child)]:before:text-spfooterbullet-ink; }
+@utility layout-sp-footer-item { @apply flex items-center; }
+@utility type-sp-footer-item { @apply [&:not(:first-child)]:before:content-['·']; }
+@utility shape-sp-footer-item { @apply [&:not(:first-child)]:before:mr-4; }
 @utility layout-sp-footer-row { @apply flex flex-wrap items-center justify-center gap-x-4 gap-y-2; }
 @utility shape-sp-footer-row { @apply m-0 p-0 mb-4; }
 @utility type-sp-footer-row { @apply list-none; }
@@ -98,7 +102,7 @@
   .static-page-block-heading { @apply tone-staticpagetext-plain shape-static-page-block-heading type-static-page-block-heading; }
   .sp-snippet-footer { @apply tone-staticpageinherit-plain shape-sp-snippet-footer; }
   .sp-snippet-header { @apply tone-staticpageinherit-plain shape-sp-snippet-header; }
-  .sp-nav { @apply tone-staticpagenav-outline layout-sp-nav shape-sp-nav; }
+  .sp-nav { @apply tone-glassnav-outlined layout-sp-nav shape-sp-nav effect-glass-chrome; }
   .sp-nav-inner { @apply tone-staticpageinherit-plain layout-sp-nav-inner shape-sp-nav-inner; }
   .sp-nav-menu { @apply tone-staticpagemenu-outlined layout-sp-nav-menu shape-sp-nav-menu type-sp-nav-menu effect-sp-nav-menu-open; }
   .sp-nav-toggle { @apply tone-staticpageinherit-plain layout-sp-nav-toggle; }
@@ -107,15 +111,16 @@
   .sp-nav-burger { @apply tone-staticpagetext-plain layout-sp-nav-burger shape-sp-nav-burger behavior-sp-nav-burger; }
   .sp-nav-burger-bar { @apply tone-staticpagebar-solid layout-sp-nav-burger-bar shape-sp-nav-burger-bar motion-sp-nav-burger-bar effect-sp-nav-burger-bar; }
   .sp-nav-logo-image { @apply tone-staticpageinherit-plain layout-sp-nav-logo-image; }
-  .sp-nav-theme-toggle { @apply tone-staticpageinherit-plain shape-sp-nav-theme-toggle; }
+  .sp-nav-theme-toggle { @apply tone-utilbutton-outlined layout-utility-button shape-utility-button shape-sp-nav-theme-toggle type-utility-button motion-utility-button behavior-utility-button focus-utility-button; }
   .spnt-icon { @apply tone-staticpageinherit-plain layout-sp-nav-logo-image; }
-  .sp-footer { @apply tone-staticpagechrome-outline shape-sp-footer; }
+  .sp-footer { @apply tone-glassfooter-outlined shape-sp-footer effect-glass-chrome; }
   .sp-footer-inner { @apply tone-staticpageinherit-plain shape-sp-footer-inner; }
   .sp-footer-cols { @apply tone-staticpageinherit-plain layout-sp-footer-cols shape-sp-footer-cols; }
   .sp-footer-col-title { @apply tone-staticpagetext-plain shape-sp-footer-title type-sp-footer-title; }
   .sp-footer-col-links { @apply tone-staticpageinherit-plain shape-sp-footer-links type-sp-footer-links; }
   .sp-footer-link { @apply tone-staticpagelink-plain type-sp-nav-link motion-sp-nav-link; }
   .sp-footer-copyright { @apply tone-staticpagecopyright-outline shape-sp-footer-copyright type-sp-footer-copyright; }
+  .sp-footer-row-item { @apply tone-spfooterbullet-plain layout-sp-footer-item shape-sp-footer-item type-sp-footer-item; }
   .sp-footer-row { @apply tone-staticpageinherit-plain layout-sp-footer-row shape-sp-footer-row type-sp-footer-row; }
   .sp-notfound { @apply tone-staticpageinherit-plain shape-sp-notfound type-sp-notfound; }
   .sp-notfound-code { @apply tone-garnetaccent-plain shape-sp-notfound-code type-sp-notfound-code; }

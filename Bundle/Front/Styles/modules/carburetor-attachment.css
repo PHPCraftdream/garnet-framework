@@ -8,7 +8,7 @@
 }
 
 @utility tone-garnetattachment-outlined {
-  @apply border-garnetattachment-edge text-garnetattachment-ink bg-transparent [&:hover]:border-garnetattachment-edge-hover [&:hover]:text-garnetattachment-ink-hover [&:hover]:bg-garnetattachment-wash-hover;
+  @apply border-garnetattachment-edge text-garnetattachment-ink bg-transparent [&:hover]:border-garnetattachment-edge-hover [&:hover]:text-garnetattachment-ink-hover [&:hover]:bg-garnetattachment-wash-hover glass:border-garnetattachment-edge-glass;
 }
 
 @utility layout-attachment-button {
@@ -40,6 +40,6 @@
 
 @layer components {
   .attachment-add-button {
-    @apply tone-garnetattachment-outlined layout-attachment-button shape-attachment-button type-attachment-button behavior-attachment-button effect-attachment-button motion-attachment-button;
+    @apply tone-garnetattachment-outlined layout-attachment-button shape-attachment-button type-attachment-button behavior-attachment-button effect-attachment-button motion-attachment-button pattern-glass-button;
   }
 }

@@ -20,6 +20,8 @@
   --color-supportconv-wash: var(--palette-bg-surface-alt);
   --color-supportpanel-edge: var(--palette-border);
   --color-supportpanel-wash: var(--palette-bg-surface);
+  --color-supportlistheader-edge: var(--palette-border);
+  --color-supportlistheader-wash: var(--palette-bg-surface-alt);
 }
 
 @utility tone-supportinherit-plain { @apply text-supportinherit-ink; }
@@ -78,6 +80,8 @@
 @utility shape-support-panel { @apply rounded-lg border; width: 380px; max-height: 500px; }
 @utility effect-support-panel { @apply shadow-xl; }
 @utility shape-support-panel-body { min-height: 200px; }
+
+@utility tone-supportlistheader-outlined { @apply border-supportlistheader-edge bg-supportlistheader-wash; }
 
 @layer components {
   .support-widget-panel { @apply tone-supportpanel-outlined layout-support-panel shape-support-panel effect-support-panel; }

@@ -6,6 +6,28 @@
   --color-utilunread-fill: var(--palette-accent);
   --color-utilunread-on-fill: var(--palette-accent-text);
   --color-utilcluster-edge: var(--palette-utilcluster-edge);
+  --color-utilbutton-ink-hover: var(--palette-text-primary);
+  --color-utilbutton-wash-hover: var(--palette-bg-surface-hover);
+  --color-utilbutton-edge: var(--palette-accent);
+  --color-utilbuttoncurrent-ink: var(--palette-accent);
+  --color-utilbuttoncurrent-ink-hover: var(--palette-accent-hover);
+  --color-utilbuttoncurrent-wash: var(--palette-accent-subtle);
+  --color-utilbuttoncurrent-wash-hover: var(--palette-accent-subtle);
+  --color-utilbuttoncurrent-edge: var(--palette-accent);
+  --color-utilbuttoncurrent-edge-hover: var(--palette-accent-hover);
+  --color-utillogout-ink: var(--palette-text-muted);
+  --color-utillogout-ink-hover: var(--palette-danger);
+  --color-utillogout-wash-hover: var(--palette-danger-subtle);
+  --color-utillogout-edge: var(--palette-accent);
+  --color-utilunreadring-edge: var(--palette-bg-surface);
+  --color-utilpill-wash-hover: var(--palette-bg-surface-hover);
+  --color-utilpill-edge-hover: var(--palette-utilpill-edge-hover);
+  --color-utilpill-edge-focus: var(--palette-accent);
+  --color-utilpillcurrent-wash: var(--palette-accent-subtle);
+  --color-utilpillcurrent-wash-hover: var(--palette-accent-subtle);
+  --color-utilpillcurrent-edge: var(--palette-accent);
+  --color-utilpillcurrent-edge-hover: var(--palette-accent-hover);
+  --color-utiliconcurrent-ink: var(--palette-accent);
 }
 
 /* Utility link details use the current Garnet theme. */
@@ -16,42 +38,64 @@
 }
 
 @utility tone-utilicon-plain { @apply text-utilicon-ink; }
+@utility tone-utiliconcurrent-plain { @apply text-utiliconcurrent-ink; }
 @utility tone-utilcurrency-plain { @apply text-utilcurrency-ink; }
 @utility tone-utilinherit-plain { @apply text-utilinherit-ink; }
 @utility layout-utility-balance-icon { flex-shrink: 0; }
-@utility effect-utility-balance-icon { opacity: 0.85; }
+@utility effect-utility-balance-icon { opacity: 0.85; @apply data-[current=true]:opacity-100 max-[640px]:opacity-100; }
+@utility layout-utility-balance-hidden { @apply max-[640px]:hidden; }
 @utility type-utility-balance-amount { font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
 @utility type-utility-balance-currency { font-size: 0.75rem; font-weight: 400; }
 @utility shape-utility-balance-currency { margin-left: 0.05rem; }
 
-@utility layout-utility-cluster { display: flex; align-items: center; gap: 0.25rem; }
-@utility shape-utility-cluster { border-left-width: 1px; padding-left: 0.75rem; margin-left: 0.5rem; }
+@utility layout-utility-cluster { display: flex; align-items: center; gap: 0.25rem; @apply max-[640px]:gap-0.5; }
+@utility shape-utility-cluster { border-left-width: 1px; padding-left: 0.75rem; margin-left: 0.5rem; @apply max-[640px]:pl-2 max-[640px]:ml-1; }
 @utility layout-utility-button { position: relative; display: inline-flex; align-items: center; justify-content: center; }
 @utility shape-utility-button { width: 2.25rem; height: 2.25rem; border-width: 0; border-radius: 0.5rem; }
-@utility tone-utilbutton-plain { @apply text-utilbutton-ink bg-transparent; }
+@utility tone-utilbutton-outlined { @apply text-utilbutton-ink bg-transparent hover:text-utilbutton-ink-hover hover:bg-utilbutton-wash-hover focus-visible:outline-utilbutton-edge; }
+@utility tone-utilbuttoncurrent-outlined { @apply text-utilbuttoncurrent-ink bg-utilbuttoncurrent-wash hover:text-utilbuttoncurrent-ink-hover hover:bg-utilbuttoncurrent-wash-hover; }
+@utility tone-utillogout-outlined { @apply text-utillogout-ink bg-transparent hover:text-utillogout-ink-hover hover:bg-utillogout-wash-hover focus-visible:outline-utillogout-edge; }
+@utility focus-utility-button { @apply focus-visible:outline-2 focus-visible:outline-offset-2; }
+@utility effect-utility-button-current { @apply aria-[current=page]:shadow-[inset_0_0_0_1px_var(--color-utilbuttoncurrent-edge)] aria-[current=page]:hover:shadow-[inset_0_0_0_1px_var(--color-utilbuttoncurrent-edge-hover)]; }
 @utility type-utility-button { text-decoration-line: none; }
-@utility motion-utility-button { transition: color 150ms ease, background-color 150ms ease, transform 150ms ease; }
-@utility layout-utility-pill { display: inline-flex; align-items: center; gap: 0.4rem; }
-@utility shape-utility-pill { height: 2.25rem; padding: 0 0.75rem; border-radius: 0.5rem; border-width: 1px; }
-@utility tone-utilpill-outlined { @apply bg-utilpill-wash text-utilpill-ink border-utilpill-edge; }
+@utility motion-utility-button { transition: color 150ms ease, background-color 150ms ease, transform 150ms ease; @apply hover:[transform:translateY(-1px)] active:[transform:translateY(0)] aria-[current=page]:hover:[transform:translateY(0)]; }
+@utility layout-utility-pill { display: inline-flex; align-items: center; gap: 0.4rem; @apply max-[640px]:gap-0 max-[640px]:justify-center; }
+@utility shape-utility-pill { height: 2.25rem; padding: 0 0.75rem; border-radius: 0.5rem; border-width: 1px; @apply max-[640px]:w-9 max-[640px]:p-0; }
+@utility tone-utilpill-outlined { @apply bg-utilpill-wash text-utilpill-ink border-utilpill-edge hover:bg-utilpill-wash-hover hover:border-utilpill-edge-hover focus-visible:outline-utilpill-edge-focus; }
+@utility tone-utilpillcurrent-outlined { @apply bg-utilpillcurrent-wash border-utilpillcurrent-edge hover:bg-utilpillcurrent-wash-hover hover:border-utilpillcurrent-edge-hover; }
+@utility focus-utility-pill { @apply focus-visible:outline-2 focus-visible:outline-offset-2; }
 @utility type-utility-pill { font-size: 0.875rem; font-weight: 500; text-decoration-line: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
-@utility motion-utility-pill { transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease; }
+@utility motion-utility-pill { transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease; @apply hover:[transform:translateY(-1px)] active:[transform:translateY(0)]; }
 @utility layout-utility-unread { position: absolute; top: -2px; right: -2px; }
 @utility shape-utility-unread { min-width: 1.05rem; height: 1.05rem; padding: 0 0.25rem; border-radius: 9999px; }
+@utility effect-utility-unread { @apply shadow-[0_0_0_2px_var(--color-utilunreadring-edge)]; }
 @utility tone-utilunread-solid { @apply bg-utilunread-fill text-utilunread-on-fill; }
 @utility behavior-utility-button { @apply cursor-pointer; }
 @utility behavior-utility-unread { @apply pointer-events-none; }
 @utility tone-utilcluster-outlined { @apply border-utilcluster-edge; }
 @utility type-utility-unread { font-size: 0.625rem; font-weight: 600; line-height: 1.05rem; text-align: center; font-variant-numeric: tabular-nums; }
-@utility motion-utility-unread { animation: util-badge-pulse 2.4s ease-in-out infinite; }
+@keyframes util-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@utility motion-utility-unread { animation: util-badge-pulse 2.4s ease-in-out infinite; @apply motion-reduce:animate-none; }
 
 @layer components {
   .utility-cluster { @apply tone-utilcluster-outlined layout-utility-cluster shape-utility-cluster; }
-  .utility-balance { @apply tone-utilpill-outlined layout-utility-pill shape-utility-pill type-utility-pill motion-utility-pill; }
-  .utility-icon-button { @apply tone-utilbutton-plain layout-utility-button shape-utility-button type-utility-button motion-utility-button behavior-utility-button; }
-  .utility-unread-badge { @apply tone-utilunread-solid layout-utility-unread shape-utility-unread type-utility-unread motion-utility-unread behavior-utility-unread; }
+  .utility-balance {
+    @apply tone-utilpill-outlined layout-utility-pill shape-utility-pill type-utility-pill motion-utility-pill focus-utility-pill;
+    &[aria-current="page"] { @apply tone-utilpillcurrent-outlined; }
+  }
+  .utility-icon-button {
+    @apply tone-utilbutton-outlined layout-utility-button shape-utility-button type-utility-button motion-utility-button behavior-utility-button focus-utility-button effect-utility-button-current;
+    &[aria-current="page"] { @apply tone-utilbuttoncurrent-outlined; }
+  }
+  .utility-unread-badge { @apply tone-utilunread-solid layout-utility-unread shape-utility-unread type-utility-unread motion-utility-unread behavior-utility-unread effect-utility-unread; }
 
-    .util-balance-icon { @apply tone-utilicon-plain layout-utility-balance-icon effect-utility-balance-icon; }
-  .util-balance-amount { @apply tone-utilinherit-plain type-utility-balance-amount; }
-  .util-balance-currency { @apply tone-utilcurrency-plain type-utility-balance-currency shape-utility-balance-currency; }
+    .util-balance-icon {
+    @apply tone-utilicon-plain layout-utility-balance-icon effect-utility-balance-icon;
+    &[data-current="true"] { @apply tone-utiliconcurrent-plain; }
+  }
+  .util-balance-amount { @apply tone-utilinherit-plain type-utility-balance-amount layout-utility-balance-hidden; }
+  .util-balance-currency { @apply tone-utilcurrency-plain type-utility-balance-currency shape-utility-balance-currency layout-utility-balance-hidden; }
 }

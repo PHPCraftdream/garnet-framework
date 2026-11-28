@@ -6,11 +6,11 @@
 }
 
 @utility tone-fgwarning-outlined {
-  @apply border-fgwarning-edge text-fgwarning-ink bg-transparent [&:hover:not(:disabled)]:bg-fgwarning-wash-hover [&:hover:not(:disabled)]:text-fgwarning-ink-hover;
+  @apply border-fgwarning-edge text-fgwarning-ink bg-transparent [&:hover:not(:disabled)]:bg-fgwarning-wash-hover [&:hover:not(:disabled)]:text-fgwarning-ink-hover glass:border-fgwarning-edge-glass;
 }
 @utility shape-warning-button-full { @apply rounded-md border w-full; padding: 0.4375rem 0.875rem; }
 @utility type-warning-button { @apply font-medium leading-normal no-underline whitespace-nowrap; font-size: 0.8125rem; }
 
 @layer components {
-  .btn-outline-warning-full { @apply tone-fgwarning-outlined layout-compact-action shape-warning-button-full type-warning-button behavior-compact-action effect-compact-action motion-compact-action; }
+  .btn-outline-warning-full { @apply tone-fgwarning-outlined layout-compact-action shape-warning-button-full type-warning-button behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button; }
 }

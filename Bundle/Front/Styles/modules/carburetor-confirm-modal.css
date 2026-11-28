@@ -34,12 +34,12 @@
 @layer components {
   .confirm-modal-overlay { @apply tone-fgbackdrop-soft layout-confirm-overlay effect-confirm-overlay; }
   .confirm-modal-dialog { @apply tone-cardsurface-outlined layout-confirm-dialog shape-confirm-dialog effect-confirm-dialog; }
-  .confirm-modal-content { @apply tone-fbinherit-plain layout-confirm-content; }
+  .confirm-modal-content { @apply tone-glassplain-outlined layout-confirm-content pattern-glass-panel; }
   .confirm-modal-body { @apply tone-fbinherit-plain shape-confirm-body type-confirm-body; }
   .confirm-modal-list { @apply tone-gridborder-outline layout-confirm-list shape-confirm-list; }
   .confirm-modal-item { @apply tone-gridborder-outline shape-confirm-item type-confirm-item; }
   .confirm-modal-footer { @apply tone-confirmfooter-outlined layout-confirm-footer shape-confirm-footer; }
-  .confirm-modal-cancel { @apply tone-confirmsecondary-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action; }
-  .confirm-modal-success { @apply tone-compactsuccess-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action effect-confirm-success motion-compact-action; }
-  .confirm-modal-danger { @apply tone-confirmdanger-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action effect-confirm-danger motion-compact-action; }
+  .confirm-modal-cancel { @apply tone-glasssecondary-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button-frost; }
+  .confirm-modal-success { @apply tone-glasssuccess-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action effect-confirm-success motion-compact-action pattern-glass-button; }
+  .confirm-modal-danger { @apply tone-glassdanger-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action effect-confirm-danger motion-compact-action pattern-glass-button; }
 }

@@ -78,7 +78,7 @@ export class GridTable extends Component {
 	protected buildHeader = () => {
 		if (!this.headerContainer) return;
 
-		const addButton = `<button class="btn btn-primary grid-add">
+		const addButton = `<button class="grid-add-button grid-add">
             ${iconSvg('plus')} ${I18nFramework.Common_Add?.() || 'Add'}
         </button>`;
 
@@ -162,7 +162,7 @@ export class GridTable extends Component {
 				if (id === '___controls') {
 					newRow.push(
 						html(
-							`<div class="d-flex gap-2">` +
+							`<div class="grid-actions-cell">` +
 								`<span class="garnet-control grid-edit" data-id="${rowId}" ` +
 									`title="${I18nFramework.Common_Edit?.() || 'Edit'}">` +
 									`${iconSvg('file-text')}</span>` +

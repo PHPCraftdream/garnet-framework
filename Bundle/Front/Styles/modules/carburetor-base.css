@@ -1,0 +1,94 @@
+/* Base layer: global states, hot-navigation cross-fade, typography and the few element-level rules. Everything else is a
+   Function class (see carburetor-*.css). */
+
+/* ---------- Global interactive ---------- */
+
+html {
+  scrollbar-gutter: stable;
+  overflow-y: scroll;
+}
+
+/* ---------- Hot-navigation cross-fade ----------
+   PageLoader mounts the incoming page in a layer (stacked over the old one, see .page-swap-incoming)
+   and fades it in once hydrated, then drops the old content — no blank flash. State lives in data
+   attributes on <body>. */
+body[data-page-swapping] {
+  position: relative;
+}
+
+/* Click-time fade-out of the current page — instant "loading" feedback the
+   moment a hot link is clicked. The incoming page and the persistent toast
+   root keep full opacity; on error HotClickInit removes the attribute and the page
+   snaps back. We deliberately keep it clickable: clicking ANOTHER link mid-navigation
+   supersedes the pending one (goTo's token guard drops the first result). */
+body[data-page-leaving] > :not([data-page-incoming]):not(#global-toast) {
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page-leaving] > :not([data-page-incoming]):not(#global-toast) { transition: none; }
+}
+
+button, [role="button"] {
+  cursor: pointer;
+}
+
+/* ---------- Base typography ---------- */
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-semibold leading-tight;
+  color: var(--color-theme-primary);
+}
+
+h1 { @apply text-2xl mb-4; }
+h2 { @apply text-xl mb-3; }
+h3 { @apply text-lg mb-3; }
+h4 { @apply text-base mb-2; }
+h5 { @apply mb-1.5; font-size: 0.9375rem; }
+h6 { @apply text-sm mb-1; }
+
+/* Plain links are accent coloured; a link with its own class takes the colour of that class (layers: base < components). */
+@layer base {
+  a { color: var(--color-theme-accent); }
+  a:hover { color: var(--color-theme-accent-hover); }
+}
+
+hr {
+  @apply border-0 border-t my-4;
+  border-color: var(--color-theme-border);
+}
+
+/* ---------- Form Controls ---------- */
+
+/* Native number-input spinners differ between engines: Chrome paints an
+   up/down stack inside the box, Firefox/Waterfox paints a left/right pair
+   at the right edge, neither is themeable beyond a few pseudo-elements.
+   Drop the spinner everywhere so the field looks identical in every
+   browser — users still type freely and the up/down arrow keys keep
+   working. If a specific input wants a styled +/- pair we'll add a
+   dedicated React NumberInput; this rule only kills the native chrome. */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+/* DomEl core visibility toggle for photo previews. */
+[data-photo-hidden="true"] { display: none !important; }
+
+/* Lock body scroll while the drawer is open. */
+body:has(#show--menu:checked) {
+  overflow: hidden;
+}
+
+/* Hide WebKit's clear-X button on date/time inputs in the request-log filters. */
+[data-test-id="admin-request-log"] input[type="date"]::-webkit-clear-button,
+[data-test-id="admin-request-log"] input[type="date"]::-webkit-inner-spin-button {
+  display: none;
+  -webkit-appearance: none;
+}

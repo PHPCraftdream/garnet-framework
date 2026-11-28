@@ -12,19 +12,52 @@
   --color-mdpreview-wash: var(--palette-bg-surface-alt);
   --color-mdpreview-edge: var(--palette-border-subtle);
   --color-mdpreview-ink: var(--palette-text-primary);
+  --color-mdpreviewtext-ink: var(--palette-current);
+  --color-mdpreviewheading-ink: var(--palette-text-primary);
+  --color-mdpreviewlink-ink: var(--palette-accent);
+  --color-mdpreviewlink-ink-hover: var(--palette-accent-hover);
+  --color-mdpreviewquote-edge: var(--palette-accent);
+  --color-mdpreviewquote-ink: var(--palette-text-secondary);
+  --color-mdpreviewrule-edge: var(--palette-border);
+  --color-blkicon-wash: var(--palette-bg-surface-hover);
+  --color-blkicon-ink: var(--palette-text-secondary);
+  --color-blkicon-ink-hover: var(--palette-text-primary);
 }
 
 @utility tone-staticadminbody-outlined { @apply bg-staticadminbody-wash divide-staticadminbody-edge; }
 @utility tone-staticadmindelete-plain { @apply text-staticadmindelete-ink hover:text-staticadmindelete-ink-hover; }
 @utility tone-mdpreview-outlined { @apply border-mdpreview-edge text-mdpreview-ink bg-mdpreview-wash; }
+@utility tone-mdpreviewtext-plain { @apply text-mdpreviewtext-ink; }
+@utility tone-mdpreviewheading-plain { @apply text-mdpreviewheading-ink; }
+@utility tone-mdpreviewlink-plain { @apply text-mdpreviewlink-ink hover:text-mdpreviewlink-ink-hover; }
+@utility tone-mdpreviewquote-outline { @apply border-mdpreviewquote-edge text-mdpreviewquote-ink; }
+@utility tone-mdpreviewrule-outline { @apply border-mdpreviewrule-edge; }
+@utility shape-md-preview-paragraph { @apply mb-2 last:mb-0; }
+@utility shape-md-preview-list { @apply pl-5 mb-2; }
+@utility type-md-preview-bullets { @apply list-disc; }
+@utility type-md-preview-numbers { @apply list-decimal; }
+@utility shape-md-preview-item { @apply mb-0.5; }
+@utility shape-md-preview-rule { @apply border-x-0 border-b-0 border-t my-3!; }
+@utility type-md-preview-strong { @apply font-bold; }
+@utility type-md-preview-emphasis { @apply italic; }
+@utility type-md-preview-link { @apply underline; }
+@utility shape-md-preview-quote { @apply border-l-4 pl-4 py-1 my-2; }
+@utility type-md-preview-quote { @apply italic; }
+@utility shape-md-preview-h2 { @apply mt-4! mb-2!; }
+@utility type-md-preview-h2 { @apply text-lg! font-semibold; }
+@utility shape-md-preview-h3 { @apply mt-3! mb-1!; }
+@utility type-md-preview-h3 { @apply text-base! font-semibold; }
 @utility shape-md-preview { @apply rounded border p-3 min-h-[120px]; }
-@utility type-md-preview { @apply text-sm; }
+@utility type-md-preview { @apply text-sm max-md:[&_table]:whitespace-nowrap; }
+@utility layout-md-preview { @apply max-md:[&_table]:block max-md:[&_table]:overflow-x-auto; }
 @utility tone-staticadmincancel-solid { @apply bg-staticadmincancel-fill text-staticadmincancel-on-fill hover:bg-staticadmincancel-fill-hover border-transparent; }
 
 @utility layout-static-admin-toolbar { @apply flex items-center justify-between gap-3; }
 @utility layout-static-admin-tabs { @apply flex-1; }
 @utility shape-static-admin-tabs { @apply min-w-0; }
 @utility shape-static-admin-pages { @apply space-y-6; }
+
+@utility effect-block-card { @apply data-[hidden=true]:opacity-50; }
 
 @layer components {
   .static-admin-toolbar { @apply tone-supportinherit-plain layout-static-admin-toolbar; }
@@ -73,7 +106,7 @@
 @utility tone-staticadminfilteractive-soft { @apply bg-staticadminfilteractive-wash text-staticadminfilteractive-ink; }
 
 @layer components {
-  .static-admin-create-open { @apply tone-authprimary-solid layout-static-admin-create-open layout-history-button shape-history-button type-history-button behavior-history-button motion-history-button effect-static-admin-create effect-auth-primary-shadow; }
+  .static-admin-create-open { @apply tone-glassprimary-solid layout-static-admin-create-open layout-history-button shape-history-button type-history-button behavior-history-button motion-history-button effect-static-admin-create effect-auth-primary-shadow pattern-glass-button-primary; }
   .static-admin-create-panel { @apply tone-settingspanel-outlined shape-static-admin-panel; }
   .static-admin-create-title { @apply tone-supportprimary-plain shape-static-admin-title type-static-admin-title; }
   .static-admin-fields { @apply tone-supportinherit-plain layout-static-admin-fields; }
@@ -82,8 +115,8 @@
   .static-admin-input { @apply tone-garnetfield-outlined shape-native-control shape-native-field layout-native-select type-native-select focus-native-select motion-native-select; }
   .static-admin-hint { @apply tone-supportmuted-plain layout-static-admin-block shape-static-admin-hint type-static-admin-small; }
   .static-admin-create-actions { @apply tone-supportinherit-plain layout-static-admin-create-actions shape-static-admin-create-actions; }
-  .static-admin-create-submit { @apply tone-authprimary-solid layout-history-button shape-static-admin-submit type-static-admin-submit behavior-history-button motion-history-button effect-static-admin-create effect-auth-primary-shadow; }
-  .static-admin-cancel { @apply tone-staticadmincancel-solid layout-history-button shape-static-admin-submit type-static-admin-submit behavior-history-button motion-history-button effect-history-button; }
+  .static-admin-create-submit { @apply tone-glassprimary-solid layout-history-button shape-static-admin-submit type-static-admin-submit behavior-history-button motion-history-button effect-static-admin-create effect-auth-primary-shadow pattern-glass-button-primary; }
+  .static-admin-cancel { @apply tone-glasssecondary-solid layout-history-button shape-static-admin-submit type-static-admin-submit behavior-history-button motion-history-button effect-history-button pattern-glass-button-frost; }
   .static-admin-table { @apply tone-gridinherit-plain shape-static-admin-table type-history-table; }
   .static-admin-empty { @apply tone-supportmuted-plain shape-static-admin-empty type-static-admin-empty; }
   .static-admin-table-scroll { @apply tone-gridborder-outline layout-static-admin-scroll shape-static-admin-scroll; }
@@ -186,12 +219,23 @@
   .snippet-mode { @apply tone-gridborder-outline layout-snippet-mode shape-snippet-mode; }
   .snippet-mode-button { @apply tone-snippettool-soft shape-snippet-mode-button type-snippet-mode-button motion-admin-log-tab-button behavior-snippet-label; }
   .snippet-mode-button[aria-pressed="true"] { @apply tone-authprimary-solid; }
-  .md-preview { @apply tone-mdpreview-outlined shape-md-preview type-md-preview; }
+  .md-preview-paragraph { @apply tone-mdpreviewtext-plain shape-md-preview-paragraph; }
+  .md-preview-bullets { @apply tone-mdpreviewtext-plain shape-md-preview-list type-md-preview-bullets; }
+  .md-preview-numbers { @apply tone-mdpreviewtext-plain shape-md-preview-list type-md-preview-numbers; }
+  .md-preview-item { @apply tone-mdpreviewtext-plain shape-md-preview-item; }
+  .md-preview-rule { @apply tone-mdpreviewrule-outline shape-md-preview-rule; }
+  .md-preview-strong { @apply tone-mdpreviewtext-plain type-md-preview-strong; }
+  .md-preview-emphasis { @apply tone-mdpreviewtext-plain type-md-preview-emphasis; }
+  .md-preview-link { @apply tone-mdpreviewlink-plain type-md-preview-link; }
+  .md-preview-quote { @apply tone-mdpreviewquote-outline shape-md-preview-quote type-md-preview-quote; }
+  .md-preview-h2 { @apply tone-mdpreviewheading-plain shape-md-preview-h2 type-md-preview-h2; }
+  .md-preview-h3 { @apply tone-mdpreviewheading-plain shape-md-preview-h3 type-md-preview-h3; }
+  .md-preview { @apply tone-mdpreview-outlined layout-md-preview shape-md-preview type-md-preview; }
   .snippet-content { @apply tone-garnetfield-outlined shape-native-control shape-native-field layout-native-select type-snippet-content focus-native-select motion-native-select; }
   .snippet-editor { @apply tone-settingspanel-outlined shape-snippet-editor; }
-  .snippet-delete { @apply tone-confirmdanger-solid layout-history-button shape-history-button type-history-button behavior-history-button effect-history-button effect-confirm-danger motion-history-button; }
+  .snippet-delete { @apply tone-glassdanger-solid layout-history-button shape-history-button type-history-button behavior-history-button effect-history-button effect-confirm-danger motion-history-button pattern-glass-button; }
   .snippet-save-row { @apply tone-supportinherit-plain layout-snippet-save-row; }
-  .snippet-save { @apply tone-authprimary-solid layout-history-button shape-snippet-save type-snippet-save behavior-history-button effect-static-admin-create effect-auth-primary-shadow motion-history-button; }
+  .snippet-save { @apply tone-glassprimary-solid layout-history-button shape-snippet-save type-snippet-save behavior-history-button effect-static-admin-create effect-auth-primary-shadow motion-history-button pattern-glass-button-primary; }
   .snippet-active-label { @apply tone-supportinherit-plain layout-static-admin-actions behavior-snippet-label; }
   .snippet-active-caption { @apply tone-supportprimary-plain type-static-admin-caption; }
 }
@@ -201,6 +245,8 @@
 @utility type-snippet-section-title { @apply text-sm font-semibold; }
 @utility layout-snippet-menu-row { @apply flex flex-wrap items-center gap-2; }
 @utility shape-snippet-menu-row { @apply py-2 border-b last:border-b-0; }
+@utility tone-blkicon-soft { @apply bg-blkicon-wash text-blkicon-ink hover:text-blkicon-ink-hover; }
+@utility motion-block-thumb-remove { @apply transition-opacity; }
 @utility shape-snippet-menu-icon { @apply w-7 h-7 rounded-md; }
 @utility effect-snippet-menu-icon { @apply disabled:opacity-40; }
 @layer components {
@@ -208,7 +254,7 @@
   .sp-editor-section-title { @apply tone-supportprimary-plain type-snippet-section-title; }
   .sp-menu-item-row { @apply tone-historyborder-outline layout-snippet-menu-row shape-snippet-menu-row; }
   .sp-col-card { @apply tone-previewsection-outlined shape-snippet-section; }
-  .blk-icon-btn { @apply tone-snippettool-soft layout-snippet-format-button shape-snippet-menu-icon type-static-admin-small motion-admin-log-tab-button effect-snippet-menu-icon; }
+  .blk-icon-btn { @apply tone-blkicon-soft layout-snippet-format-button shape-snippet-menu-icon type-static-admin-small motion-admin-log-tab-button effect-snippet-menu-icon; }
   .blk-icon-btn-danger { @apply tone-snippetdanger-soft layout-snippet-format-button shape-snippet-menu-icon type-static-admin-small motion-admin-log-tab-button effect-snippet-menu-icon; }
 }
 
@@ -255,7 +301,7 @@
 
 @layer components {
   .blk-add-btn { @apply tone-pageeditoradd-outlined layout-page-editor-add-button shape-page-editor-add-button type-page-editor-dirty motion-admin-log-tab-button effect-snippet-menu-icon; }
-  .page-editor-panel { @apply tone-gridborder-outline shape-page-editor-panel; }
+  .page-editor-panel { @apply tone-pageeditorpanel-panel shape-page-editor-panel shape-glow-panel shape-glass-panel effect-glass-section; }
   .page-editor-picker { @apply tone-supportinherit-plain layout-page-editor-picker shape-page-editor-picker; }
   .page-editor-picker-button { @apply tone-staticadmincancel-solid layout-history-button shape-page-editor-picker-button type-page-editor-picker-button behavior-history-button motion-history-button effect-history-button; }
   .page-editor-add-separator { @apply tone-supportinherit-plain layout-page-editor-add-separator shape-page-editor-add-separator; }
@@ -298,7 +344,7 @@
 @utility shape-block-thumb-image { @apply w-full h-24 object-cover; }
 @utility layout-block-thumb-remove { @apply absolute top-1 right-1 inline-flex items-center justify-center; }
 @utility shape-block-thumb-remove { @apply w-6 h-6 rounded-md; }
-@utility effect-block-thumb-remove { @apply opacity-0; }
+@utility effect-block-thumb-remove { @apply opacity-0 [.blk-gal-thumb:hover_&]:opacity-100; }
 @utility shape-block-gallery-alt { @apply w-full rounded-md border p-1; }
 @utility shape-block-gallery-rows { @apply w-16 rounded-md border px-2 py-1; }
 @utility layout-block-delete-overlay { @apply fixed inset-0 z-50 flex items-center justify-center; }
@@ -312,7 +358,7 @@
 @utility type-block-delete-caption { @apply text-sm text-center; }
 @utility layout-block-delete-actions { @apply flex justify-center gap-2; }
 @layer components {
-  .blk-card { @apply tone-gridborder-outline shape-block-card motion-block-card; }
+  .blk-card { @apply tone-gridborder-outline shape-block-card motion-block-card effect-block-card; }
   .blk-header { @apply tone-supportinherit-plain layout-block-header shape-block-header; }
   .block-type-label { @apply tone-supportsecondary-plain shape-block-type-label type-block-type-label; }
   .block-header-actions { @apply tone-supportinherit-plain layout-block-header shape-block-header-actions; }
@@ -320,7 +366,7 @@
   .blk-gal-grid { @apply tone-supportinherit-plain layout-block-gallery; }
   .blk-gal-thumb { @apply tone-previewsection-outlined layout-block-thumb shape-block-thumb; }
   .blk-gal-thumb-img { @apply tone-supportinherit-plain shape-block-thumb-image; }
-  .blk-gal-thumb-remove { @apply tone-snippetdanger-soft layout-block-thumb-remove shape-block-thumb-remove type-static-admin-small effect-block-thumb-remove motion-admin-log-tab-button; }
+  .blk-gal-thumb-remove { @apply tone-snippetdanger-soft layout-block-thumb-remove shape-block-thumb-remove type-static-admin-small effect-block-thumb-remove motion-block-thumb-remove; }
   .block-image-label { @apply tone-supportsecondary-plain layout-static-admin-actions type-page-editor-dirty; }
   .block-image-check { @apply tone-supportsecondary-plain layout-static-admin-actions type-page-editor-dirty behavior-snippet-label; }
   .block-gallery-alt { @apply tone-garnetfield-outlined layout-native-select shape-block-gallery-alt type-static-admin-small focus-native-select motion-native-select; }

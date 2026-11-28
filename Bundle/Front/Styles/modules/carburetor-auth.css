@@ -11,9 +11,6 @@
   --color-authprimary-fill: var(--palette-accent);
   --color-authprimary-fill-hover: var(--palette-accent-hover);
   --color-authprimary-on-fill: var(--palette-accent-text);
-  --color-authsuccess-fill: var(--palette-green-600);
-  --color-authsuccess-fill-hover: var(--palette-green-700);
-  --color-authsuccess-on-fill: var(--palette-white);
   --color-authspinner-edge: var(--palette-current);
   --color-devpanel-edge: var(--palette-dev-border);
   --color-devpanel-wash: var(--palette-bg-surface);
@@ -56,7 +53,6 @@
 @utility layout-auth-timer { @apply flex items-center; }
 
 @utility tone-authprimary-solid { @apply bg-authprimary-fill text-authprimary-on-fill hover:bg-authprimary-fill-hover border-transparent; }
-@utility tone-authsuccess-solid { @apply bg-authsuccess-fill text-authsuccess-on-fill hover:bg-authsuccess-fill-hover border-transparent; }
 @utility tone-authspinner-outlined { @apply border-authspinner-edge; }
 @utility shape-auth-shell { @apply w-full m-auto; max-width: 500px; }
 @utility layout-auth-heading { @apply flex; }
@@ -65,7 +61,7 @@
 @utility type-auth-title { @apply text-lg font-normal; }
 @utility layout-auth-loading { @apply flex items-center gap-2; }
 @utility shape-auth-loading { @apply py-4; }
-@utility shape-auth-spinner { @apply w-4 h-4 border-2 rounded-full; }
+@utility shape-auth-spinner { @apply w-4 h-4 border-x-2 border-b-2 pt-0.5 rounded-full; }
 @utility layout-auth-spinner { @apply inline-block; }
 @utility motion-auth-spinner { @apply animate-spin; }
 @utility shape-auth-form { @apply space-y-4; }
@@ -79,7 +75,7 @@
 @utility motion-auth-submit { transition: all 0.15s ease; }
 @utility behavior-auth-submit { @apply cursor-pointer disabled:cursor-not-allowed; }
 @utility effect-auth-submit { @apply disabled:opacity-50; }
-@utility effect-auth-primary-shadow { @apply shadow-[0_1px_2px_color-mix(in_srgb,var(--color-accent)_25%,transparent)]; }
+@utility effect-auth-primary-shadow { @apply shadow-[0_1px_2px_color-mix(in_srgb,var(--color-theme-accent)_25%,transparent)]; }
 @utility effect-auth-success-shadow { box-shadow: 0 1px 2px rgba(22, 163, 74, 0.2); }
 @utility motion-auth-submit-active { @apply enabled:active:translate-y-px; }
 
@@ -114,9 +110,9 @@
   }
   .auth2-submit-wrap { @apply tone-devinherit-plain shape-auth-space-bottom; }
   .auth2-submit-primary {
-    @apply tone-authprimary-solid shape-auth-submit layout-auth-submit type-auth-submit motion-auth-submit behavior-auth-submit effect-auth-submit motion-auth-submit-active effect-auth-primary-shadow;
+    @apply tone-glassprimary-solid shape-auth-submit layout-auth-submit type-auth-submit motion-auth-submit behavior-auth-submit effect-auth-submit motion-auth-submit-active effect-auth-primary-shadow pattern-glass-button-primary;
   }
   .auth2-submit-success {
-    @apply tone-authsuccess-solid shape-auth-submit layout-auth-submit type-auth-submit motion-auth-submit behavior-auth-submit effect-auth-submit motion-auth-submit-active effect-auth-success-shadow;
+    @apply tone-glasssuccess-solid shape-auth-submit layout-auth-submit type-auth-submit motion-auth-submit behavior-auth-submit effect-auth-submit motion-auth-submit-active effect-auth-success-shadow pattern-glass-button;
   }
 }

@@ -1,6 +1,19 @@
+@theme {
+  --color-sectionsoft-wash: var(--palette-sectionsoft-wash);
+  --color-sectionsoft-ink: var(--palette-sectionglow-ink);
+  --color-sectionsoft-ink-subtle: var(--palette-sectionglow-edge);
+  --color-pageeditorpanel-ink: var(--palette-sectionglow-ink);
+  --color-pageeditorpanel-ink-subtle: var(--palette-sectionglow-edge);
+  --color-pageeditorpanel-edge: var(--palette-border);
+  --color-pageeditorpanel-wash: var(--palette-pageeditorpanel-wash);
+}
+
 @utility tone-sectioninherit-plain { @apply text-inherit; }
-@utility shape-section-soft { @apply rounded-2xl p-4; }
+@utility tone-sectionsoft-panel { @apply text-inherit bg-sectionsoft-wash from-sectionsoft-ink via-transparent to-sectionsoft-ink-subtle glass:border-sectionsoft-edge-glass; }
+@utility shape-glow-panel { @apply bg-linear-[150deg_in_srgb] from-0% via-42% to-100%; }
+@utility tone-pageeditorpanel-panel { @apply border-pageeditorpanel-edge bg-pageeditorpanel-wash from-pageeditorpanel-ink via-transparent to-pageeditorpanel-ink-subtle glass:border-pageeditorpanel-edge-glass; }
+@utility shape-section-soft { @apply rounded-2xl p-4 bg-linear-[150deg_in_srgb] from-0% via-42% to-100%; }
 
 @layer components {
-  .section-soft { @apply tone-sectioninherit-plain shape-section-soft; }
+  .section-soft { @apply tone-sectionsoft-panel shape-section-soft shape-glass-panel effect-glass-section; }
 }

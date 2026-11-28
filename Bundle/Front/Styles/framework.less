@@ -19,7 +19,7 @@
 @source "../../TwigTemplates";
 @source "../..";
 /* HtmlLayout.php and SidebarMenu/TopMenu classes not reachable via file scan */
-@source inline("flex-col lg:flex-row shrink-0 lg:border-b-0 lg:border-r lg:w-20 lg:py-3 lg:p-6 lg:hidden lg:border-r-2 lg:block lg:flex-col lg:py-1 lg:py-2 lg:items-center lg:gap-2 bg-page text-on-surface bg-surface border-default");
+@source inline("flex-col lg:flex-row shrink-0 lg:border-b-0 lg:border-r lg:w-20 lg:py-3 lg:p-6 lg:hidden lg:border-r-2 lg:block lg:flex-col lg:py-1 lg:py-2 lg:items-center lg:gap-2");
 /* Week calendars (SlotsCalendar/WeekGrid + ExpertCalendar) build their 7-day
    row with `grid-cols-7`; these utilities aren't always picked up by the
    content scan, so safelist them — otherwise the grid loses its columns and
@@ -30,25 +30,15 @@
    single stacked column when the content scan misses these files. */
 @source inline("grid-cols-1 grid-cols-2 grid-cols-3 grid-cols-4 grid-cols-5 sm:grid-cols-2 md:grid-cols-2 md:grid-cols-3 md:grid-cols-4 lg:grid-cols-5");
 
-@import "modules/hotClick";
-@import "modules/listbox";
-@import "modules/uploads";
-/* Слой компонентов разложен по файлам (был один на 2593 строки).
-   Порядок подключения — часть поведения: это каскад, и правило из
-   файла ниже перебивает одноимённое из файла выше. Номера в именах
-   существуют ровно для того, чтобы этот порядок был виден. */
+@import (inline) "modules/hot-click.css";
+/* Order of the imports is part of the behaviour: it is the cascade. */
 @import (inline) "modules/carburetor-palette.css";
+@import (inline) "modules/carburetor-theme.css";
 @import (inline) "modules/carburetor-theme-dark.css";
-@import (inline) "modules/components/01-base.css";
-@import (inline) "modules/components/02-controls.css";
-@import (inline) "modules/components/03-navigation.css";
-@import (inline) "modules/components/04-admin-panel.css";
-@import (inline) "modules/components/05-app-screens.css";
-@import (inline) "modules/components/06-features.css";
-@import (inline) "modules/components/07-admin-screens.css";
-@import (inline) "modules/theme.css";
+@import (inline) "modules/carburetor-base.css";
 @import (inline) "modules/carburetor-native-select.css";
 @import (inline) "modules/carburetor-classes.css";
+@import (inline) "modules/carburetor-status.css";
 @import (inline) "modules/carburetor-calendar.css";
 @import (inline) "modules/carburetor-attachment.css";
 @import (inline) "modules/carburetor-upload.css";
@@ -96,31 +86,8 @@
 @import (inline) "modules/carburetor-admin-log-detail.css";
 @import (inline) "modules/carburetor-admin-log-sections.css";
 @import (inline) "modules/carburetor-primary-action.css";
-@import (inline) "modules/glass.css";
-
-.garnet-form-error:where(:not([data-form-row-error])) {
-  cursor: default;
-}
-
-.side-title {
-  word-break: keep-all;
-  white-space: break-spaces;
-}
-
-.grid-container {
-  font-size: 14px;
-
-  th.gridjs-th, td.gridjs-td {
-    padding: 10px 5px 10px 10px;
-  }
-
-
-}
-
-.garnet-control {
-  cursor: pointer;
-}
-
-.pointer-disabled, [data-photo-readonly="true"] {
-  pointer-events: none;
-}
+@import (inline) "modules/carburetor-glass.css";
+@import (inline) "modules/carburetor-glass-controls.css";
+@import (inline) "modules/carburetor-glass-notice.css";
+@import (inline) "modules/carburetor-grid-table.css";
+@import (inline) "modules/carburetor-glass-opaque.css";

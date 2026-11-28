@@ -3,14 +3,17 @@
   --color-compactsuccess-fill: var(--palette-green-600);
   --color-compactsuccess-fill-hover: var(--palette-green-700);
   --color-compactsuccess-on-fill: var(--palette-white);
+  --color-compactsuccessshadow-edge: var(--palette-compactsuccessshadow-edge);
 }
 
 @utility tone-compactsuccess-solid {
   @apply bg-compactsuccess-fill text-compactsuccess-on-fill border-transparent [&:hover]:bg-compactsuccess-fill-hover;
 }
 
+@utility effect-compact-success-action { @apply shadow-[0_1px_2px_var(--color-compactsuccessshadow-edge)]; }
+
 @layer components {
   .compact-success-action {
-    @apply tone-compactsuccess-solid layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action motion-compact-action;
+    @apply tone-glasssuccess-solid layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action effect-compact-success-action motion-compact-action pattern-glass-button;
   }
 }
