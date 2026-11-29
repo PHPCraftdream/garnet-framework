@@ -7,66 +7,6 @@ API is allowed to shift between minor releases — see "Stability" below.
 
 ## [Unreleased]
 
-### Changed (apps that use a stock colour utility must adapt)
-- Tailwind's stock palette is reset (`--color-*: initial`): `bg-blue-500`, `text-gray-600`, `bg-white` and the like no
-  longer exist in `framework.css`. Name the colour in the app instead (a palette token and a role, or a CSS variable).
-- The colour roles of `carburetor-*.css` read palette tokens instead of bridging the themed `--color-*` variables:
-  388 roles are `var(--palette-…)` in `@theme`, the dark theme is the set of role overrides in
-  `carburetor-theme-dark.css`, and `theme.css` derives its variables from `carburetor-palette.css`. The 440
-  `valid-color-role` suppressions are gone. Computed colours of every class of the stylesheet are identical in light,
-  dark and glass, at rest and on hover. Two variables that were never defined (`--border-default-color`,
-  `--color-strong`) are now `transparent`, which is what they always resolved to. The CLI Admin's roles use its own
-  palette tokens and its bundle is rebuilt.
-- The legacy stylesheets (`components/*.css`) no longer use Tailwind's stock palette (`bg-green-600`, `text-white`,
-  `bg-black/50`, …): the exact values are the `--palette-*` tokens of `carburetor-palette.css`. No visible
-  change.
-- The static-page navigation (`.sp-nav-*`), the snippet wrappers and `.auth2-mount` are functional classes without
-  `valid-function-class` suppressions: the open mobile menu, the burger bars, the centred layout and the link hover are
-  Traits and Tones with the `sp-nav-open` / `sp-nav-center` variants. `Nav.{en,ru}.twig` give the logo image and the
-  burger bars their own classes (`sp-nav-logo-image`, `sp-nav-burger-bar`). Computed styles are identical in every
-  theme and at both widths, except properties that cannot show: a menu left checked on a desktop width.
-- Removed 340 rules from `components/*.css` and `theme.css` whose classes nothing in the framework or the reference app uses
-  (Bootstrap-era `btn-sm`, `card-body`, the old `admin-dash-*` and `support-ticket-*` rows, …). Computed styles of every
-  class in use are identical in light, dark and glass, at rest and on hover.
-- **Theme variables are Roles of the `theme` family** (`carburetor-theme.css`): `--color-bg-page` → `--color-theme-page`,
-  `--color-bg-surface[-alt|-hover]` → `--color-theme-surface[-alt|-hover]`, `--color-text-primary|secondary|muted|inverse`
-  → `--color-theme-primary|secondary|muted|inverse`, `--color-border[-subtle|-strong]` →
-  `--color-theme-border[-subtle|-strong]`; `--color-accent*`, `--color-success*`, `--color-warning*`, `--color-danger*`,
-  `--color-info*` and `--color-status-*` gain the `theme-` infix (`--color-theme-accent`, `--color-theme-status-green-bg`, …).
-  The dark theme overrides them in `carburetor-theme-dark.css`. `--color-on-surface` was never defined after the palette
-  reset; use `--color-theme-primary`.
-- **Theme utilities are removed**: `bg-page`, `bg-surface*`, `bg-accent*`, `bg-*-subtle`, `text-on-surface`, `text-secondary`,
-  `text-muted`, `text-inverse`, `text-accent*`, `text-success|danger|warning`, `border-default|subtle|strong|accent|success`,
-  `divide-*`, `ring-accent`, `placeholder-muted`, `accent-theme`, `border-l-special`. Use a Function class (a Tone over Roles)
-  instead. The `status-*` classes (`status-info`, `status-success`, `status-danger`, `status-warning`, `status-notice`,
-  `status-special`, `status-active`, `status-muted`) are Functions now (`carburetor-status.css`), names unchanged.
-- **Every stylesheet is a functional-class file and is linted.** `components/01…07.css`, `theme.css`, `glass.css`,
-  `hotClick.less`, `listbox.less`, `uploads.less` and `05-app-screens.css` are gone; `framework.less` only imports. What stayed
-  of the legacy files is `carburetor-base.css` (global states, typography, a few element rules) and `hot-click.css`. Bootstrap-era
-  classes (`btn*`, `card*`, `badge`, `table`, `list-group*`, `modal*`, `progress`, `form-check`, `d-none`, `.toast`, …) no longer
-  exist; the markup of the framework uses Functions. `.grid-container`, `.gridjs-th`, `.gridjs-td` and `.garnet-control` are
-  Functions in `carburetor-grid-table.css`.
-- **Navigation state is data attributes**: the page cross-fade uses `data-page-leaving`, `data-page-swapping` and
-  `data-page-incoming` on `<body>`, the hot-click pulse uses `data-hot-clicked` instead of the `hot-clicked` class.
-- **A Function's colour wins over the global link colour.** Plain `<a>` keeps the accent colour (`@layer base`), a link that
-  carries its own Function takes that Function's Tone. Visible change for: `nav-side-link`, `nav-top-link`, `sp-nav-link`,
-  `sp-footer-link`, `utility-balance`, `utility-icon-button`, `widget-im-link`, `user-profile-admin-link`.
-- **Glass skin** (`<body class="shell-page glass-skin">`, unchanged for the markup) is expressed in the functional classes:
-  the colours are the `-glass` state of the Roles (`glass:` in Tones), the frost, glow and transitions are Traits under the
-  `glass` variant, grouped in Patterns (`pattern-glass-panel`, `pattern-glass-panel-hover`, `pattern-glass-welcome`,
-  `pattern-glass-button`, `pattern-glass-button-frost`, `pattern-glass-button-primary`, `pattern-glass-banner-*`,
-  `pattern-glass-toast`). `.glass-skin` itself is a Function that draws the page backdrop. The generic `.glass` utility,
-  the name lists of `glass.css` and the unused Bootstrap names in them (`.card`, `.btn-*`, `.banner*`, `.toast`,
-  `.text-bg-*`, `.slot-card`, `.modal-content`) are removed. Changes a screen can show: the secondary buttons and the toast
-  text now really use the readable text colour (the legacy rule referenced an undefined variable); typed toasts keep the
-  white top highlight of the base toast.
-- **Linter vocabulary for apps**: an app's `.carburetorrc.json` must mirror the framework's `classes` section (`slots` incl.
-  `ring`, `bloom`, `halo`, `sheen`, `fill-subtle`; `states` incl. `glass` and `focus-visible`; `deliveries` where `solid`
-  has `fill-subtle` and `edge` and `panel` has `ring`; `traitKinds`) and list every `carburetor-*.css` of the framework.
-  `@reference` lists in an app stylesheet must follow `framework.less` (`carburetor-palette.css` is not referenced).
-- `page-hero` keeps its gradient wash, `section-soft` and `page-editor-panel` their gradient and glass border, the drawer
-  link hover and the colours of the secondary glass buttons are Roles.
-
 Planned for `1.0`:
 - Rename `FwBalanceLedger` enum values from `booking_*` to generic `tx_*`
   with a documented migration path.
@@ -265,6 +205,71 @@ them all without a suppression directive.
   (`md-preview`). Class names are unchanged and the compiled declarations are
   identical; the not-found title keeps its margin with `!important`, because the
   base `h1` rule sits outside the cascade layers and would otherwise win.
+
+## [0.1.7] — every stylesheet is a functional-class file, palette-based roles
+
+### Changed (apps that use a stock colour utility must adapt)
+- Tailwind's stock palette is reset (`--color-*: initial`): `bg-blue-500`, `text-gray-600`, `bg-white` and the like no
+  longer exist in `framework.css`. Name the colour in the app instead (a palette token and a role, or a CSS variable).
+- The colour roles of `carburetor-*.css` read palette tokens instead of bridging the themed `--color-*` variables:
+  388 roles are `var(--palette-…)` in `@theme`, the dark theme is the set of role overrides in
+  `carburetor-theme-dark.css`, and `theme.css` derives its variables from `carburetor-palette.css`. The 440
+  `valid-color-role` suppressions are gone. Computed colours of every class of the stylesheet are identical in light,
+  dark and glass, at rest and on hover. Two variables that were never defined (`--border-default-color`,
+  `--color-strong`) are now `transparent`, which is what they always resolved to. The CLI Admin's roles use its own
+  palette tokens and its bundle is rebuilt.
+- The legacy stylesheets (`components/*.css`) no longer use Tailwind's stock palette (`bg-green-600`, `text-white`,
+  `bg-black/50`, …): the exact values are the `--palette-*` tokens of `carburetor-palette.css`. No visible
+  change.
+- The static-page navigation (`.sp-nav-*`), the snippet wrappers and `.auth2-mount` are functional classes without
+  `valid-function-class` suppressions: the open mobile menu, the burger bars, the centred layout and the link hover are
+  Traits and Tones with the `sp-nav-open` / `sp-nav-center` variants. `Nav.{en,ru}.twig` give the logo image and the
+  burger bars their own classes (`sp-nav-logo-image`, `sp-nav-burger-bar`). Computed styles are identical in every
+  theme and at both widths, except properties that cannot show: a menu left checked on a desktop width.
+- Removed 340 rules from `components/*.css` and `theme.css` whose classes nothing in the framework or the reference app uses
+  (Bootstrap-era `btn-sm`, `card-body`, the old `admin-dash-*` and `support-ticket-*` rows, …). Computed styles of every
+  class in use are identical in light, dark and glass, at rest and on hover.
+- **Theme variables are Roles of the `theme` family** (`carburetor-theme.css`): `--color-bg-page` → `--color-theme-page`,
+  `--color-bg-surface[-alt|-hover]` → `--color-theme-surface[-alt|-hover]`, `--color-text-primary|secondary|muted|inverse`
+  → `--color-theme-primary|secondary|muted|inverse`, `--color-border[-subtle|-strong]` →
+  `--color-theme-border[-subtle|-strong]`; `--color-accent*`, `--color-success*`, `--color-warning*`, `--color-danger*`,
+  `--color-info*` and `--color-status-*` gain the `theme-` infix (`--color-theme-accent`, `--color-theme-status-green-bg`, …).
+  The dark theme overrides them in `carburetor-theme-dark.css`. `--color-on-surface` was never defined after the palette
+  reset; use `--color-theme-primary`.
+- **Theme utilities are removed**: `bg-page`, `bg-surface*`, `bg-accent*`, `bg-*-subtle`, `text-on-surface`, `text-secondary`,
+  `text-muted`, `text-inverse`, `text-accent*`, `text-success|danger|warning`, `border-default|subtle|strong|accent|success`,
+  `divide-*`, `ring-accent`, `placeholder-muted`, `accent-theme`, `border-l-special`. Use a Function class (a Tone over Roles)
+  instead. The `status-*` classes (`status-info`, `status-success`, `status-danger`, `status-warning`, `status-notice`,
+  `status-special`, `status-active`, `status-muted`) are Functions now (`carburetor-status.css`), names unchanged.
+- **Every stylesheet is a functional-class file and is linted.** `components/01…07.css`, `theme.css`, `glass.css`,
+  `hotClick.less`, `listbox.less`, `uploads.less` and `05-app-screens.css` are gone; `framework.less` only imports. What stayed
+  of the legacy files is `carburetor-base.css` (global states, typography, a few element rules) and `hot-click.css`. Bootstrap-era
+  classes (`btn*`, `card*`, `badge`, `table`, `list-group*`, `modal*`, `progress`, `form-check`, `d-none`, `.toast`, …) no longer
+  exist; the markup of the framework uses Functions. `.grid-container`, `.gridjs-th`, `.gridjs-td` and `.garnet-control` are
+  Functions in `carburetor-grid-table.css`.
+- **Navigation state is data attributes**: the page cross-fade uses `data-page-leaving`, `data-page-swapping` and
+  `data-page-incoming` on `<body>`, the hot-click pulse uses `data-hot-clicked` instead of the `hot-clicked` class.
+- **A Function's colour wins over the global link colour.** Plain `<a>` keeps the accent colour (`@layer base`), a link that
+  carries its own Function takes that Function's Tone. Visible change for: `nav-side-link`, `nav-top-link`, `sp-nav-link`,
+  `sp-footer-link`, `utility-balance`, `utility-icon-button`, `widget-im-link`, `user-profile-admin-link`.
+- **Glass skin** (`<body class="shell-page glass-skin">`, unchanged for the markup) is expressed in the functional classes:
+  the colours are the `-glass` state of the Roles (`glass:` in Tones), the frost, glow and transitions are Traits under the
+  `glass` variant, grouped in Patterns (`pattern-glass-panel`, `pattern-glass-panel-hover`, `pattern-glass-welcome`,
+  `pattern-glass-button`, `pattern-glass-button-frost`, `pattern-glass-button-primary`, `pattern-glass-banner-*`,
+  `pattern-glass-toast`). `.glass-skin` itself is a Function that draws the page backdrop. The generic `.glass` utility,
+  the name lists of `glass.css` and the unused Bootstrap names in them (`.card`, `.btn-*`, `.banner*`, `.toast`,
+  `.text-bg-*`, `.slot-card`, `.modal-content`) are removed. Changes a screen can show: the secondary buttons and the toast
+  text now really use the readable text colour (the legacy rule referenced an undefined variable); typed toasts keep the
+  white top highlight of the base toast.
+- **Linter vocabulary for apps**: an app's `.carburetorrc.json` must mirror the framework's `classes` section (`slots` incl.
+  `ring`, `bloom`, `halo`, `sheen`, `fill-subtle`; `states` incl. `glass` and `focus-visible`; `deliveries` where `solid`
+  has `fill-subtle` and `edge` and `panel` has `ring`; `traitKinds`) and list every `carburetor-*.css` of the framework.
+  `@reference` lists in an app stylesheet must follow `framework.less` (`carburetor-palette.css` is not referenced).
+- `page-hero` keeps its gradient wash, `section-soft` and `page-editor-panel` their gradient and glass border, the drawer
+  link hover and the colours of the secondary glass buttons are Roles.
+
+### Removed
+- `docs/reference/legacy-styles-audit.md` (the audit it described is finished) and the legacy stylesheets listed above.
 
 ## Stability
 
