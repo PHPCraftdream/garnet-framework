@@ -284,6 +284,16 @@ them all without a suppression directive.
   account signed in on the same browser a moment earlier. An entry older than the page (`performance.timeOrigin`) is
   now ignored and the poll fetches; entries written by other tabs after the page started are still shared.
 
+## [0.1.9] — welcome-card ring no longer veils the greeting
+
+### Fixed
+- The glass ring of `.welcome-card` / `.dashboard-welcome-card` (the `::before` gradient border) filled the whole card
+  instead of drawing a 1 px border, so the greeting and the role badge looked washed out. `effect-glass-ring` wrote the
+  mask as the `mask` / `-webkit-mask` shorthands next to `mask-composite`; Tailwind emits those utilities separately
+  and puts the shorthands last, which resets the composite to `add` (and the minifier then dropped the overridden
+  `mask-composite: exclude`). The ring now uses longhands only (`mask-image`, `mask-clip`, `mask-composite` and their
+  `-webkit-` twins), so declaration order no longer matters.
+
 ## Stability
 
 While the version is `0.x`, the public API may change between minor
