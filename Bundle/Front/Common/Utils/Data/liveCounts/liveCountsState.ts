@@ -115,6 +115,17 @@ function onStorage(e: StorageEvent): void {
     if (shared) emit(shared.counts);
 }
 
+/**
+ * Tells whether a shared entry is recent and was written after this page started.
+ *
+ * The HTML's own counters are as old as the page, so an older entry (a previous
+ * page load, or another account in the same browser) would overwrite fresher
+ * numbers with stale ones.
+ */
+function isReusableShared(ts: number): boolean {
+    return ts >= performance.timeOrigin && Date.now() - ts < INTERVAL_MS - 1000;
+}
+
 const poll = (force = false): void => {
     // Hidden/background tabs don't poll at all — they refresh on becoming visible.
     if (typeof document !== 'undefined' && document.visibilityState !== 'visible') {
@@ -124,7 +135,7 @@ const poll = (force = false): void => {
     // If another tab already polled within this window, reuse its result and
     // skip the network round-trip entirely.
     const shared = readShared();
-    if (!force && shared && Date.now() - shared.ts < INTERVAL_MS - 1000) {
+    if (!force && shared && isReusableShared(shared.ts)) {
         emit(shared.counts);
         return;
     }
