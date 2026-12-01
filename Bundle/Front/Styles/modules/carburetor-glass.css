@@ -31,7 +31,9 @@
 @utility type-glass-ring { @apply glass:before:content-['']; }
 @utility layout-glass-ring { @apply glass:relative glass:before:absolute glass:before:inset-0; }
 @utility shape-glass-ring { @apply glass:before:rounded-[inherit] glass:before:p-px glass:before:bg-[linear-gradient(135deg,var(--color-glassring-ink),var(--color-glassring-ink-subtle)_45%,transparent_70%)]; }
-@utility effect-glass-ring { @apply glass:before:[-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] glass:before:[mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] glass:before:[-webkit-mask-composite:xor] glass:before:[mask-composite:exclude]; }
+/* Longhands only: Tailwind emits separate utilities in its own order, and a `mask` shorthand landing after
+   `mask-composite` resets it to `add` — the ring then fills the whole panel and veils its content. */
+@utility effect-glass-ring { @apply glass:before:[-webkit-mask-image:linear-gradient(#000_0_0),linear-gradient(#000_0_0)] glass:before:[mask-image:linear-gradient(#000_0_0),linear-gradient(#000_0_0)] glass:before:[-webkit-mask-clip:content-box,border-box] glass:before:[mask-clip:content-box,border-box] glass:before:[-webkit-mask-composite:xor] glass:before:[mask-composite:exclude]; }
 @utility behavior-glass-ring { @apply glass:before:pointer-events-none; }
 
 /* Page backdrop: two fixed layers behind the content. ::before is soft coloured "aurora" blobs, ::after a repeating
