@@ -271,6 +271,19 @@ them all without a suppression directive.
 ### Removed
 - `docs/reference/legacy-styles-audit.md` (the audit it described is finished) and the legacy stylesheets listed above.
 
+## [0.1.8] — dev-server keep-alive, stale shared live counts
+
+### Fixed
+- `php garnet serve`: the Node front closed an idle keep-alive socket after Node's default 5 s + 1 s. A client that
+  pools sockets without an idle timeout (Playwright's `request` agent) and sends its next request in that window got
+  `ECONNRESET` on a socket the server had just closed; under a CPU cap a cold page load is about that long, so e2e
+  suites hit it. The server now never closes idle sockets from its side (`server.keepAliveTimeout = 0`).
+- The live-counts poller reused the shared `localStorage` entry (`garnet:counts:shared`) whenever it was under 19 s old,
+  including one written before the current page started. On a freshly loaded page its first poll (+2 s) then
+  repainted the badges, which the server had just rendered, with the numbers of the previous page load — or of another
+  account signed in on the same browser a moment earlier. An entry older than the page (`performance.timeOrigin`) is
+  now ignored and the poll fetches; entries written by other tabs after the page started are still shared.
+
 ## Stability
 
 While the version is `0.x`, the public API may change between minor
