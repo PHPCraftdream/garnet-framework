@@ -371,6 +371,11 @@ const server = http.createServer((req, res) => {
 	proxy(req, res);
 });
 
+// Never close idle keep-alive sockets from this side. Node's default (5 s + 1 s) races clients
+// that pool sockets without an idle timeout (Playwright's request agent): the first request after
+// a ~6 s pause hits a socket the server just closed and fails with ECONNRESET.
+server.keepAliveTimeout = 0;
+
 server.on('clientError', (err, socket) => {
 	if (socket.writable) socket.end('HTTP/1.1 400 Bad Request\r\n\r\n');
 });
