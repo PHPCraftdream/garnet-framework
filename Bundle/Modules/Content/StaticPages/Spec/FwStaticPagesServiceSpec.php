@@ -285,12 +285,12 @@ namespace PHPCraftdream\Garnet\Bundle\Modules\Content\StaticPages\Spec {
 
             it('converts basic markdown paragraph to <p> tag', function (): void {
                 $html = TestStaticPagesService::markdownToHtml('Hello world');
-                expect($html)->toContain('<p>Hello world</p>');
+                expect($html)->toContain('<p class="md-preview-paragraph">Hello world</p>');
             });
 
             it('converts **bold** to <strong>', function (): void {
                 $html = TestStaticPagesService::markdownToHtml('**bold**');
-                expect($html)->toContain('<strong>bold</strong>');
+                expect($html)->toContain('<strong class="md-preview-strong">bold</strong>');
             });
 
             it('converts # heading to <h1>', function (): void {
@@ -318,9 +318,27 @@ namespace PHPCraftdream\Garnet\Bundle\Modules\Content\StaticPages\Spec {
 
             it('converts markdown list to <ul>/<li>', function (): void {
                 $html = TestStaticPagesService::markdownToHtml("- item one\n- item two");
-                expect($html)->toContain('<ul>');
-                expect($html)->toContain('<li>item one</li>');
-                expect($html)->toContain('<li>item two</li>');
+                expect($html)->toContain('<ul class="md-preview-bullets">');
+                expect($html)->toContain('<li class="md-preview-item">item one</li>');
+                expect($html)->toContain('<li class="md-preview-item">item two</li>');
+            });
+
+            it('gives an ordered list, headings, quote, rule, emphasis and links their md-preview classes', function (): void {
+                $html = TestStaticPagesService::markdownToHtml(implode("\n\n", [
+                    '## Two',
+                    '### Three',
+                    "1. one\n2. two",
+                    '> quoted',
+                    '---',
+                    '*em* [l](/x)',
+                ]));
+                expect($html)->toContain('<h2 class="md-preview-h2">Two</h2>');
+                expect($html)->toContain('<h3 class="md-preview-h3">Three</h3>');
+                expect($html)->toContain('<ol class="md-preview-numbers">');
+                expect($html)->toContain('<blockquote class="md-preview-quote">');
+                expect($html)->toContain('<hr class="md-preview-rule" />');
+                expect($html)->toContain('<em class="md-preview-emphasis">em</em>');
+                expect($html)->toContain('<a class="md-preview-link" href="/x">l</a>');
             });
         });
 
@@ -577,7 +595,7 @@ namespace PHPCraftdream\Garnet\Bundle\Modules\Content\StaticPages\Spec {
                     ['block_type' => 'text', 'content' => '**bold text**', 'is_hidden' => 0, 'visibility' => 'all'],
                 ];
                 $html = TestStaticPagesService::renderBlocksToHtml($blocks, null, false);
-                expect($html)->toContain('<strong>bold text</strong>');
+                expect($html)->toContain('<strong class="md-preview-strong">bold text</strong>');
             });
 
             it('renders image block with url and alt', function (): void {
@@ -737,7 +755,7 @@ namespace PHPCraftdream\Garnet\Bundle\Modules\Content\StaticPages\Spec {
                 $result = TestStaticPagesService::renderSnippetRowHtml($snippet);
                 expect(is_string($result))->toBe(true);
                 expect($result)->not->toBe('');
-                expect($result)->toContain('<strong>Welcome</strong>');
+                expect($result)->toContain('<strong class="md-preview-strong">Welcome</strong>');
             });
         });
 

@@ -88,7 +88,8 @@
 @utility layout-static-admin-scroll { @apply overflow-x-auto; }
 @utility shape-static-admin-scroll { @apply rounded-lg border; }
 @utility shape-static-admin-heading { @apply border-b; }
-@utility type-static-admin-heading { @apply text-left; }
+@utility type-static-admin-heading { @apply text-left [&_th]:font-semibold; }
+@utility shape-static-admin-body { @apply divide-y; }
 @utility shape-static-admin-cell { @apply px-4 py-3; }
 @utility type-static-admin-slug { @apply font-mono text-xs; }
 @utility type-static-admin-link { @apply text-xs underline; }
@@ -120,9 +121,9 @@
   .static-admin-table { @apply tone-gridinherit-plain shape-static-admin-table type-history-table; }
   .static-admin-empty { @apply tone-supportmuted-plain shape-static-admin-empty type-static-admin-empty; }
   .static-admin-table-scroll { @apply tone-gridborder-outline layout-static-admin-scroll shape-static-admin-scroll; }
-  .static-admin-heading-row { @apply tone-supportconv-outline shape-static-admin-heading type-static-admin-heading; }
+  .static-admin-heading-row { @apply tone-supportconv-outlined shape-static-admin-heading type-static-admin-heading; }
   .static-admin-cell { @apply tone-supportinherit-plain shape-static-admin-cell; }
-  .static-admin-table-body { @apply tone-staticadminbody-outlined; }
+  .static-admin-table-body { @apply tone-staticadminbody-outlined shape-static-admin-body; }
   .static-admin-row-open { @apply tone-staticadminopen-outlined; }
   .static-admin-slug-cell { @apply tone-supportinherit-plain shape-static-admin-cell type-static-admin-slug; }
   .static-admin-time-cell { @apply tone-supportmuted-plain shape-static-admin-cell type-static-admin-small; }

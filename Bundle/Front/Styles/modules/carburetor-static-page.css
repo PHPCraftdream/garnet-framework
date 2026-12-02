@@ -4,10 +4,10 @@
   --color-staticpagenotice-edge: var(--palette-border);
   --color-staticpagenotice-wash: var(--palette-bg-surface-alt);
   --color-staticpagechrome-edge: var(--palette-border-subtle);
-  --color-staticpagelink-ink: var(--palette-text-secondary);
+  --color-staticpagelink-ink: var(--palette-accent);
   --color-staticpagelink-ink-hover: var(--palette-accent-hover);
-  --color-staticpagenavlink-ink: var(--palette-text-secondary);
-  --color-staticpagenavlink-ink-hover: var(--palette-accent);
+  --color-staticpagenavlink-ink: var(--palette-accent);
+  --color-staticpagenavlink-ink-hover: var(--palette-accent-hover);
   --color-staticpagemenu-edge: var(--palette-border-subtle);
   --color-staticpagemenu-wash: var(--palette-staticpagemenu-wash);
   --color-staticpagebar-fill: var(--palette-current);

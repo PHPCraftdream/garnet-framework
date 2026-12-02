@@ -1,7 +1,12 @@
 @theme {
   --color-utilbutton-ink: var(--palette-text-muted);
   --color-utilpill-wash: var(--palette-bg-surface-alt);
-  --color-utilpill-ink: var(--palette-text-primary);
+  --color-utilpill-ink: var(--palette-accent);
+  --color-utilpill-ink-hover: var(--palette-accent-hover);
+  --color-utiliconlink-ink: var(--palette-accent);
+  --color-utiliconlink-ink-hover: var(--palette-accent-hover);
+  --color-utiliconlink-wash-hover: var(--palette-bg-surface-hover);
+  --color-utiliconlink-edge: var(--palette-accent);
   --color-utilpill-edge: var(--palette-utilpill-edge);
   --color-utilunread-fill: var(--palette-accent);
   --color-utilunread-on-fill: var(--palette-accent-text);
@@ -53,6 +58,7 @@
 @utility layout-utility-button { position: relative; display: inline-flex; align-items: center; justify-content: center; }
 @utility shape-utility-button { width: 2.25rem; height: 2.25rem; border-width: 0; border-radius: 0.5rem; }
 @utility tone-utilbutton-outlined { @apply text-utilbutton-ink bg-transparent hover:text-utilbutton-ink-hover hover:bg-utilbutton-wash-hover focus-visible:outline-utilbutton-edge; }
+@utility tone-utiliconlink-outlined { @apply text-utiliconlink-ink bg-transparent hover:text-utiliconlink-ink-hover hover:bg-utiliconlink-wash-hover focus-visible:outline-utiliconlink-edge; }
 @utility tone-utilbuttoncurrent-outlined { @apply text-utilbuttoncurrent-ink bg-utilbuttoncurrent-wash hover:text-utilbuttoncurrent-ink-hover hover:bg-utilbuttoncurrent-wash-hover; }
 @utility tone-utillogout-outlined { @apply text-utillogout-ink bg-transparent hover:text-utillogout-ink-hover hover:bg-utillogout-wash-hover focus-visible:outline-utillogout-edge; }
 @utility focus-utility-button { @apply focus-visible:outline-2 focus-visible:outline-offset-2; }
@@ -61,7 +67,7 @@
 @utility motion-utility-button { transition: color 150ms ease, background-color 150ms ease, transform 150ms ease; @apply hover:[transform:translateY(-1px)] active:[transform:translateY(0)] aria-[current=page]:hover:[transform:translateY(0)]; }
 @utility layout-utility-pill { display: inline-flex; align-items: center; gap: 0.4rem; @apply max-[640px]:gap-0 max-[640px]:justify-center; }
 @utility shape-utility-pill { height: 2.25rem; padding: 0 0.75rem; border-radius: 0.5rem; border-width: 1px; @apply max-[640px]:w-9 max-[640px]:p-0; }
-@utility tone-utilpill-outlined { @apply bg-utilpill-wash text-utilpill-ink border-utilpill-edge hover:bg-utilpill-wash-hover hover:border-utilpill-edge-hover focus-visible:outline-utilpill-edge-focus; }
+@utility tone-utilpill-outlined { @apply bg-utilpill-wash text-utilpill-ink border-utilpill-edge hover:text-utilpill-ink-hover hover:bg-utilpill-wash-hover hover:border-utilpill-edge-hover focus-visible:outline-utilpill-edge-focus; }
 @utility tone-utilpillcurrent-outlined { @apply bg-utilpillcurrent-wash border-utilpillcurrent-edge hover:bg-utilpillcurrent-wash-hover hover:border-utilpillcurrent-edge-hover; }
 @utility focus-utility-pill { @apply focus-visible:outline-2 focus-visible:outline-offset-2; }
 @utility type-utility-pill { font-size: 0.875rem; font-weight: 500; text-decoration-line: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -87,7 +93,7 @@
     &[aria-current="page"] { @apply tone-utilpillcurrent-outlined; }
   }
   .utility-icon-button {
-    @apply tone-utilbutton-outlined layout-utility-button shape-utility-button type-utility-button motion-utility-button behavior-utility-button focus-utility-button effect-utility-button-current;
+    @apply tone-utiliconlink-outlined layout-utility-button shape-utility-button type-utility-button motion-utility-button behavior-utility-button focus-utility-button effect-utility-button-current;
     &[aria-current="page"] { @apply tone-utilbuttoncurrent-outlined; }
   }
   .utility-unread-badge { @apply tone-utilunread-solid layout-utility-unread shape-utility-unread type-utility-unread motion-utility-unread behavior-utility-unread effect-utility-unread; }

@@ -149,6 +149,10 @@
   --palette-pageheroicon-wash-dark: rgba(99, 102, 166, 0.16);
   --palette-pageheroicon-edge: rgba(111, 109, 166, 0.3);
   --palette-pageheroicon-edge-dark: rgba(99, 102, 166, 0.3);
+  --palette-pageherobar-ink-subtle: #9b8bc4;
+  --palette-pageherobar-ink-subtle-dark: #c084fc;
+  --palette-pageherobar-ink-subtle-glass: rgb(142, 130, 187);
+  --palette-pageherobar-ink-subtle-glass-dark: rgb(164, 123, 226);
   --palette-sidelinkactive-wash: rgba(111, 109, 166, 0.2);
   --palette-sidelinkactive-wash-dark: rgba(99, 102, 166, 0.2);
   --palette-spnavlink-ink-dark: rgb(167, 169, 203);

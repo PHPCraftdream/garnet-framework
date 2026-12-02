@@ -4,9 +4,19 @@ namespace PHPCraftdream\Garnet\Bundle\Modules\Content\StaticPages {
     use Aura\SqlQuery\Common\SelectInterface;
     use League\CommonMark\Environment\Environment;
     use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
+    use League\CommonMark\Extension\CommonMark\Node\Block\BlockQuote;
+    use League\CommonMark\Extension\CommonMark\Node\Block\Heading;
+    use League\CommonMark\Extension\CommonMark\Node\Block\ListBlock;
+    use League\CommonMark\Extension\CommonMark\Node\Block\ListItem;
+    use League\CommonMark\Extension\CommonMark\Node\Block\ThematicBreak;
+    use League\CommonMark\Extension\CommonMark\Node\Inline\Emphasis;
+    use League\CommonMark\Extension\CommonMark\Node\Inline\Link;
+    use League\CommonMark\Extension\CommonMark\Node\Inline\Strong;
+    use League\CommonMark\Extension\DefaultAttributes\DefaultAttributesExtension;
     use League\CommonMark\Extension\DisallowedRawHtml\DisallowedRawHtmlExtension;
     use League\CommonMark\Extension\Table\TableExtension;
     use League\CommonMark\MarkdownConverter;
+    use League\CommonMark\Node\Block\Paragraph;
     use PHPCraftdream\Garnet\Bundle\Modules\Content\StaticPages\Tables\FwStaticPageBlocks;
     use PHPCraftdream\Garnet\Bundle\Modules\Content\StaticPages\Tables\FwStaticPages;
     use PHPCraftdream\Garnet\Bundle\Modules\Content\StaticPages\Tables\FwStaticSnippets;
@@ -879,7 +889,9 @@ namespace PHPCraftdream\Garnet\Bundle\Modules\Content\StaticPages {
          * CommonMark converter configured for untrusted admin input:
          * - html_input='escape' converts raw HTML to entities (no <script> leak),
          * - allow_unsafe_links=false drops javascript:/data:/etc. in [text](url),
-         * - DisallowedRawHtmlExtension is a belt-and-braces second layer.
+         * - DisallowedRawHtmlExtension is a belt-and-braces second layer,
+         * - DefaultAttributesExtension gives every element the md-preview-* Function class the stylesheet
+         *   styles (the same classes the client-side markdownToHtml puts on its output).
          */
         protected static function markdownConverter(): MarkdownConverter {
             if (static::$markdownConverter === null) {
@@ -887,11 +899,29 @@ namespace PHPCraftdream\Garnet\Bundle\Modules\Content\StaticPages {
                     'html_input' => 'escape',
                     'allow_unsafe_links' => false,
                     'renderer' => ['soft_break' => "<br/>\n"],
+                    'default_attributes' => [
+                        Paragraph::class => ['class' => 'md-preview-paragraph'],
+                        Heading::class => ['class' => static fn (Heading $h): ?string => match ($h->getLevel()) {
+                            2 => 'md-preview-h2',
+                            3 => 'md-preview-h3',
+                            default => null,
+                        }],
+                        ListBlock::class => ['class' => static fn (ListBlock $l): string => $l->getListData()->type === ListBlock::TYPE_BULLET
+                            ? 'md-preview-bullets'
+                            : 'md-preview-numbers'],
+                        ListItem::class => ['class' => 'md-preview-item'],
+                        BlockQuote::class => ['class' => 'md-preview-quote'],
+                        ThematicBreak::class => ['class' => 'md-preview-rule'],
+                        Strong::class => ['class' => 'md-preview-strong'],
+                        Emphasis::class => ['class' => 'md-preview-emphasis'],
+                        Link::class => ['class' => 'md-preview-link'],
+                    ],
                 ]);
                 $env->addExtension(new CommonMarkCoreExtension());
                 // GFM pipe tables (| col | col |) so admin markdown tables render.
                 $env->addExtension(new TableExtension());
                 $env->addExtension(new DisallowedRawHtmlExtension());
+                $env->addExtension(new DefaultAttributesExtension());
                 static::$markdownConverter = new MarkdownConverter($env);
             }
 

@@ -297,7 +297,12 @@
   /* carburetor-utility-visual.css */
   --color-utilbutton-ink: var(--palette-text-muted-dark);
   --color-utilpill-wash: var(--palette-bg-surface-alt-dark);
-  --color-utilpill-ink: var(--palette-text-primary-dark);
+  --color-utilpill-ink: var(--palette-accent-dark);
+  --color-utilpill-ink-hover: var(--palette-accent-hover-dark);
+  --color-utiliconlink-ink: var(--palette-accent-dark);
+  --color-utiliconlink-ink-hover: var(--palette-accent-hover-dark);
+  --color-utiliconlink-wash-hover: var(--palette-bg-surface-hover-dark);
+  --color-utiliconlink-edge: var(--palette-accent-dark);
   --color-utilpill-edge: var(--palette-utilpill-edge-dark);
   --color-utilunread-fill: var(--palette-accent-dark);
   --color-utilunread-on-fill: var(--palette-accent-text-dark);
@@ -510,12 +515,16 @@
   --color-pageeditorpanel-edge: var(--palette-border-dark);
   --color-pageeditorpanel-wash: var(--palette-pageeditorpanel-wash-dark);
   /* carburetor-sidebar.css */
-  --color-navsidelink-ink: var(--palette-text-muted-dark);
-  --color-navsidelink-ink-hover: var(--palette-text-primary-dark);
+  --color-navsidelink-ink: var(--palette-accent-dark);
+  --color-navsidelink-ink-hover: var(--palette-accent-hover-dark);
   --color-navsidelink-wash-hover: var(--palette-bg-surface-hover-dark);
+  /* carburetor-page-header.css */
+  --color-pageherobar-ink: var(--palette-accent-dark);
+  --color-pageherobar-ink-subtle: var(--palette-pageherobar-ink-subtle-dark);
+  --color-pageherobar-ink-subtle-glass: var(--palette-pageherobar-ink-subtle-glass-dark);
   /* carburetor-top-menu.css */
-  --color-navtoplink-ink: var(--palette-text-muted-dark);
-  --color-navtoplink-ink-hover: var(--palette-text-primary-dark);
+  --color-navtoplink-ink: var(--palette-accent-dark);
+  --color-navtoplink-ink-hover: var(--palette-accent-hover-dark);
   /* carburetor-glass.css */
   --color-glasscard-edge: var(--palette-border-dark);
   --color-glasscard-edge-glass: var(--palette-glasscard-edge-glass-dark);

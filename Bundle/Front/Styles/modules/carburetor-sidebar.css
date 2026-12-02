@@ -2,8 +2,8 @@
   --color-sidelinkactive-ink: var(--palette-accent);
   --color-sidelinkactive-edge: var(--palette-accent);
   --color-sidelinkactive-wash: var(--palette-sidelinkactive-wash);
-  --color-navsidelink-ink: var(--palette-text-muted);
-  --color-navsidelink-ink-hover: var(--palette-text-primary);
+  --color-navsidelink-ink: var(--palette-accent);
+  --color-navsidelink-ink-hover: var(--palette-accent-hover);
   --color-navsidelink-wash-hover: var(--palette-bg-surface-hover);
 }
 

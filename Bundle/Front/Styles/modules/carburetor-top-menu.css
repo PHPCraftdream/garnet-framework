@@ -1,6 +1,6 @@
 @theme {
-  --color-navtoplink-ink: var(--palette-text-muted);
-  --color-navtoplink-ink-hover: var(--palette-text-primary);
+  --color-navtoplink-ink: var(--palette-accent);
+  --color-navtoplink-ink-hover: var(--palette-accent-hover);
 }
 
 @utility tone-navtoplink-plain { @apply text-navtoplink-ink hover:text-navtoplink-ink-hover; }
