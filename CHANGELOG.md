@@ -315,6 +315,14 @@ Regressions of the move to functional classes (0.1.7), found by comparing every 
 ### Changed
 - `.carburetorrc.json` lists the new colour families `pageherobar` and `utiliconlink`.
 
+## [0.1.11] — muted text is readable
+
+### Changed
+- `--palette-text-muted` (light theme) is `#78716C` instead of `#A8A29E`. The old value gave 2.5:1 on white (WCAG AA asks
+  4.5:1), so the inactive tabs, the filter tabs and their counts, the paging captions ("N records", "Per page"), the
+  muted table cells (ids, dates), captions, hints and placeholders looked disabled although they are working UI. The new
+  value gives about 4.8:1 and is still lighter than the secondary and primary text. The dark theme is unchanged.
+
 ## Stability
 
 While the version is `0.x`, the public API may change between minor
