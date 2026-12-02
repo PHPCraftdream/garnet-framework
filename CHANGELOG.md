@@ -294,6 +294,27 @@ them all without a suppression directive.
   `mask-composite: exclude`). The ring now uses longhands only (`mask-image`, `mask-clip`, `mask-composite` and their
   `-webkit-` twins), so declaration order no longer matters.
 
+## [0.1.10] — accent chrome, hero bar and server-side prose restored
+
+Regressions of the move to functional classes (0.1.7), found by comparing every page with the pre-migration build.
+
+### Fixed
+- Links lost their accent colour. The old stylesheet had an unlayered `a:not(.btn):not([class*="bg-"])` rule that beat the
+  class colour of every `<a>`; its replacement lives in `@layer base`, so the muted roles of the top menu, the sidebar,
+  the utility icons (mail, messages, profile), the balance pill and the static-page links showed through as grey. Those
+  roles are the accent again (`--color-navtoplink-ink`, `--color-navsidelink-ink`, `--color-utilpill-ink`,
+  `--color-staticpagenavlink-ink`, `--color-staticpagelink-ink`, and the new `--color-utiliconlink-*` family for
+  `.utility-icon-button`), with their hover states and dark-theme values.
+- `.page-hero` lost its 4 px accent bar (the `::before` gradient went with the "340 legacy rules" commit); it is back as
+  `shape-page-hero-bar` with the `--color-pageherobar-*` roles. The hero title is bold (700) again, not semibold.
+- Markdown rendered on the server (`FwStaticPagesService::markdownToHtml`) carried no classes, so the public static pages
+  lost list markers, numbering and paragraph spacing that the stylesheet now attaches to `md-preview-*` classes. The
+  converter adds the same classes as the client-side `markdownToHtml` (`DefaultAttributesExtension`).
+- The static-pages admin table got its header background and row dividers back.
+
+### Changed
+- `.carburetorrc.json` lists the new colour families `pageherobar` and `utiliconlink`.
+
 ## Stability
 
 While the version is `0.x`, the public API may change between minor
